@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन टेस्ट पोर्टल</title>
+<title>RPSC स्कूल व्याख्याता (1st Grade) — ऑटोमैटिक ऑनलाइन टेस्ट पोर्टल</title>
 <style>
   :root {
     --primary: #047857;
@@ -30,17 +30,17 @@
   .hero {
     background: linear-gradient(135deg, #052e16 0%, #065f46 60%, #0f766e 100%);
     color: #ffffff;
-    padding: 24px 16px 28px;
+    padding: 22px 16px 28px;
     border-bottom: 3px solid var(--accent);
   }
-  .hero-inner { max-width: 920px; margin: 0 auto; }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
   .channel-pills { display: flex; gap: 8px; flex-wrap: wrap; }
   .ch-pill {
@@ -60,29 +60,30 @@
     font-size: 12px;
     font-weight: 900;
   }
-  .hero h1 { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 6px; }
-  .hero p { font-size: 14px; color: #d1fae5; max-width: 680px; }
+  .hero h1 { font-size: 23px; font-weight: 900; line-height: 1.25; margin-bottom: 5px; }
+  .hero p { font-size: 13.5px; color: #d1fae5; max-width: 720px; }
 
   .stats-strip {
-    max-width: 920px;
+    max-width: 960px;
     margin: -16px auto 16px;
     padding: 0 12px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
     gap: 10px;
   }
   .stat-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 11px;
     text-align: center;
     box-shadow: 0 4px 12px rgba(15,23,42,0.06);
   }
   .stat-val { font-size: 19px; font-weight: 900; color: var(--primary-dark); }
   .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-  .container { max-width: 920px; margin: 0 auto; padding: 0 12px 36px; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 12px 36px; }
+  .hidden { display: none !important; }
 
   .guide-toggle {
     width: 100%;
@@ -94,7 +95,7 @@
     justify-content: space-between;
     align-items: center;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 800;
     color: #92400e;
     cursor: pointer;
@@ -112,7 +113,6 @@
   }
   .guide-content ol { padding-left: 18px; }
   .guide-content li { margin-bottom: 5px; }
-  .hidden { display: none !important; }
 
   .controls-bar {
     display: flex;
@@ -148,43 +148,61 @@
   }
   .search-input:focus { border-color: var(--primary); }
 
+  .sync-bar {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .refresh-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    color: #0f172a;
+  }
+  .refresh-btn:hover { background: #cbd5e1; }
+
   .test-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
     gap: 14px;
   }
   .t-card {
     background: var(--card);
     border: 1.5px solid var(--border);
     border-radius: 14px;
-    padding: 16px;
+    padding: 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+    gap: 11px;
     box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    transition: transform 0.12s, border-color 0.15s;
+    transition: transform 0.12s;
   }
   .t-card.live { border-top: 4px solid #10b981; }
-  .t-card.upcoming { border-top: 4px solid #94a3b8; opacity: 0.92; }
+  .t-card.upcoming { border-top: 4px solid #94a3b8; opacity: 0.88; }
   .t-card:hover { transform: translateY(-2px); }
-  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .tag {
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
+  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
   .tag-live { background: #d1fae5; color: #065f46; }
   .tag-up { background: #e2e8f0; color: #475569; }
   .tag-cat { background: var(--blue-light); color: #1e40af; }
-  .t-title { font-size: 16.5px; font-weight: 900; color: #0f172a; margin: 6px 0 4px; }
-  .t-topics { font-size: 13px; color: #334155; line-height: 1.48; }
+  .t-title { font-size: 16px; font-weight: 900; color: #0f172a; margin: 5px 0 4px; }
+  .t-topics { font-size: 12.8px; color: #334155; line-height: 1.46; }
   .t-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
+    gap: 8px;
+    font-size: 11.8px;
     color: var(--muted);
     font-weight: 700;
     padding-top: 8px;
@@ -195,10 +213,11 @@
     padding: 10px 14px;
     border-radius: 10px;
     border: none;
-    font-size: 14px;
+    font-size: 13.8px;
     font-weight: 800;
     font-family: inherit;
     cursor: pointer;
+    margin-top: 9px;
   }
   .t-btn-live { background: var(--primary); color: #ffffff; }
   .t-btn-live:hover { background: var(--primary-dark); }
@@ -238,7 +257,7 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.25);
   }
   @media (max-width: 600px) {
-    .hero h1 { font-size: 20px; }
+    .hero h1 { font-size: 19.5px; }
     .search-input { max-width: 100%; width: 100%; }
   }
 </style>
@@ -252,16 +271,16 @@
         <span class="ch-pill">📚 @akshiclasses (Paper-I)</span>
         <span class="ch-pill">🌿 @Agroroom (कृषि Paper-II)</span>
       </div>
-      <span class="live-badge">● RPSC 2026 पैटर्न</span>
+      <span class="live-badge">⚡ ऑटो-अपडेट पोर्टल</span>
     </div>
     <h1>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन टेस्ट पोर्टल</h1>
-    <p>पेपर-I (GK एवं GS) और कृषि पेपर-II के टॉपिक-वार व संयुक्त मॉक टेस्ट — 5-विकल्प RPSC OMR पैटर्न, 1/3 नेगेटिव मार्किंग एवं विस्तृत हिंदी व्याख्या सहित।</p>
+    <p>48-दिवसीय संपूर्ण सिलेबस अभियान (24 संयुक्त टेस्ट) — जैसे ही नया टेस्ट अपलोड होता है, वह यहाँ अपने-आप लाइव दिखने लगता है।</p>
   </div>
 </header>
 
 <section class="stats-strip">
   <div class="stat-card"><div class="stat-val" id="statLive">1</div><div class="stat-lbl">लाइव टेस्ट उपलब्ध</div></div>
-  <div class="stat-card"><div class="stat-val" id="statTotal">4</div><div class="stat-lbl">सूचीबद्ध टेस्ट</div></div>
+  <div class="stat-card"><div class="stat-val" id="statTotal">25</div><div class="stat-lbl">कुल निर्धारित टेस्ट</div></div>
   <div class="stat-card"><div class="stat-val">5-विकल्प</div><div class="stat-lbl">RPSC OMR पैटर्न</div></div>
   <div class="stat-card"><div class="stat-val">1/3 (-0.67)</div><div class="stat-lbl">नेगेटिव मार्किंग</div></div>
 </section>
@@ -273,16 +292,21 @@
   </button>
   <div id="guideBox" class="guide-content hidden">
     <ol>
-      <li>नीचे दिए गए किसी भी <b>लाइव टेस्ट</b> पर <b>टेस्ट शुरू करें →</b> बटन दबाएँ।</li>
-      <li>अपना नाम लिखें (वैकल्पिक) और <b>टेस्ट शुरू करें</b> पर क्लिक करें — टाइमर अपने-आप चल पड़ेगा।</li>
-      <li>यदि कोई प्रश्न न आए तो उसे खाली न छोड़ें — <b>विकल्प (E) अनुत्तरित प्रश्न</b> चुनें (10% से अधिक खाली छोड़ने पर RPSC नियम अनुसार चेतावनी आती है)।</li>
-      <li><b>टेस्ट सबमिट करें</b> दबाते ही तुरंत स्कोरकार्ड, सही-गलत विश्लेषण और व्याख्या खुल जाएगी; <b>स्कोर कॉपी करें</b> बटन से अपना परिणाम WhatsApp ग्रुप में शेयर करें।</li>
+      <li>नीचे दिए गए किसी भी <b>● लाइव है</b> टेस्ट पर <b>टेस्ट शुरू करें →</b> बटन दबाएँ।</li>
+      <li>अपना नाम लिखें (वैकल्पिक) और टेस्ट शुरू करें — टाइमर अपने-आप चल पड़ेगा।</li>
+      <li>प्रश्न न आने पर खाली न छोड़ें — <b>विकल्प (E) अनुत्तरित प्रश्न</b> चुनें (10% से अधिक खाली छोड़ने पर RPSC नियम अनुसार चेतावनी आती है)।</li>
+      <li>सबमिट करते ही स्कोरकार्ड व विस्तृत हिंदी व्याख्या खुलेगी; <b>स्कोर कॉपी करें</b> बटन से अपना परिणाम WhatsApp ग्रुप में शेयर करें।</li>
     </ol>
   </div>
 
   <div class="controls-bar">
     <div id="filterPills" class="filter-pills"></div>
-    <input id="searchInput" class="search-input" type="search" placeholder="🔍 टेस्ट या टॉपिक खोजें...">
+    <input id="searchInput" class="search-input" type="search" placeholder="🔍 टेस्ट, नंबर या टॉपिक खोजें...">
+  </div>
+
+  <div class="sync-bar">
+    <span id="syncStatus">उपलब्ध टेस्ट जाँचे जा रहे हैं...</span>
+    <button id="refreshBtn" class="refresh-btn" type="button">🔄 नए टेस्ट जाँचें</button>
   </div>
 
   <div id="testGrid" class="test-grid"></div>
@@ -290,66 +314,47 @@
 </main>
 
 <footer>
-  RPSC 1st Grade ऑनलाइन अभ्यास पोर्टल • हर दूसरे दिन शाम 6:00 बजे नया टेस्ट लाइव होता है
+  RPSC 1st Grade ऑनलाइन अभ्यास पोर्टल • हर दूसरे दिन शाम 6:00 बजे नया टेस्ट अपने-आप लाइव होता है
 </footer>
 
 <div id="toast" class="toast hidden"></div>
 
 <script>
-// नया टेस्ट जोड़ने के लिए बस नीचे TESTS सूची में status को "live" करें या नया टेस्ट जोड़ें:
-const TESTS = [
-  {
-    id: "demo",
-    title: "मॉडल डेमो टेस्ट (20 प्रश्न)",
-    category: "डेमो टेस्ट",
-    date: "29 दिसंबर 2026",
-    questions: 20,
-    marks: 40,
-    time: "20 मिनट",
-    topics: "इतिहास, हिन्दी-रीजनिंग, राजस्थान भूगोल-राजव्यवस्था एवं कृषि/विज्ञान/मनोविज्ञान (5-5 प्रश्न प्रत्येक)",
-    file: "demo.html",
-    status: "live"
-  },
-  {
-    id: "test01",
-    title: "संयुक्त मॉक टेस्ट #01",
-    category: "संयुक्त टेस्ट",
-    date: "29 दिसंबर 2026 (शाम 6:00)",
-    questions: 135,
-    marks: 270,
-    time: "2 घंटे 15 मिनट",
-    topics: "राजस्थान प्राचीन सभ्यताएँ • संधि-विच्छेद • राजस्थान कृषि व 10 ACZ • मृदा निर्माण, परिच्छेदिका व राजस्थान मृदाएँ",
-    file: "test01.html",
-    status: "upcoming"
-  },
-  {
-    id: "test02",
-    title: "संयुक्त मॉक टेस्ट #02",
-    category: "संयुक्त टेस्ट",
-    date: "31 दिसंबर 2026 (शाम 6:00)",
-    questions: 135,
-    marks: 270,
-    time: "2 घंटे 15 मिनट",
-    topics: "8वीं–18वीं सदी के शासक • उपसर्ग एवं प्रत्यय • भूपरिष्करण व फसल चक्र • मृदा रसायन (कोलाइड्स, CEC, pH)",
-    file: "test02.html",
-    status: "upcoming"
-  },
-  {
-    id: "test03",
-    title: "संयुक्त मॉक टेस्ट #03",
-    category: "संयुक्त टेस्ट",
-    date: "2 जनवरी 2027 (शाम 6:00)",
-    questions: 135,
-    marks: 270,
-    time: "2 घंटे 15 मिनट",
-    topics: "1857 का स्वतंत्रता संग्राम • विलोम व समश्रुत शब्द • सिंचाई विधियाँ व जल निकास • 17 आवश्यक पादप पोषक तत्व",
-    file: "test03.html",
-    status: "upcoming"
-  }
+const GITHUB_OWNER = "drsksuthar";
+const GITHUB_REPO = "rpsc-tests";
+
+// पूरे 48-दिवसीय शेड्यूल के सभी 24 टेस्ट + डेमो टेस्ट पहले से दर्ज हैं।
+// आपको बस test01.html, test02.html ... अपलोड करना है — यह पेज अपने-आप उन्हें LIVE कर देगा!
+const MASTER_TESTS = [
+  { file: "demo.html", title: "मॉडल डेमो टेस्ट (20 प्रश्न)", category: "डेमो टेस्ट", date: "29 दिसंबर 2026", questions: 20, marks: 40, time: "20 मिनट", topics: "इतिहास, हिन्दी-रीजनिंग, राजस्थान भूगोल-राजव्यवस्था एवं कृषि/विज्ञान/मनोविज्ञान (अभ्यास डेमो)", status: "live" },
+  { file: "test01.html", title: "संयुक्त मॉक टेस्ट #01", category: "संयुक्त टेस्ट", date: "29 दिसंबर 2026", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "प्राचीन सभ्यताएँ • संधि-विच्छेद • राजस्थान कृषि व 10 ACZ • मृदा निर्माण, परिच्छेदिका व राजस्थान मृदाएँ", status: "upcoming" },
+  { file: "test02.html", title: "संयुक्त मॉक टेस्ट #02", category: "संयुक्त टेस्ट", date: "31 दिसंबर 2026", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "8वीं–18वीं सदी शासक • उपसर्ग-प्रत्यय • भूपरिष्करण व फसल चक्र • मृदा रसायन (कोलाइड्स, CEC, pH)", status: "upcoming" },
+  { file: "test03.html", title: "संयुक्त मॉक टेस्ट #03", category: "संयुक्त टेस्ट", date: "2 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "1857 का संग्राम • विलोम व समश्रुत शब्द • सिंचाई विधियाँ व जल निकास • 17 आवश्यक पादप पोषक तत्व", status: "upcoming" },
+  { file: "test04.html", title: "संयुक्त मॉक टेस्ट #04", category: "संयुक्त टेस्ट", date: "4 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "किसान-जनजाति आंदोलन व प्रजामंडल • शब्द व वाक्य शुद्धि • खरपतवार विज्ञान • उर्वरक, गणना व जैव उर्वरक", status: "upcoming" },
+  { file: "test05.html", title: "संयुक्त मॉक टेस्ट #05", category: "संयुक्त टेस्ट", date: "6 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राजस्थान एकीकरण व कला-संस्कृति • पारिभाषिक शब्दावली • खाद्यान्न फसलें • समस्याग्रस्त मृदा सुधार व जैविक खेती", status: "upcoming" },
+  { file: "test06.html", title: "संयुक्त मॉक टेस्ट #06", category: "संयुक्त टेस्ट", date: "8 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "सामाजिक-धार्मिक पुनर्जागरण • English Tenses & Articles • दलहनी-तिलहनी फसलें • आनुवंशिकी व मेंडेलियन नियम", status: "upcoming" },
+  { file: "test07.html", title: "संयुक्त मॉक टेस्ट #07", category: "संयुक्त टेस्ट", date: "10 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राष्ट्रवाद का उदय (1858–1919) • Active & Passive Voice • नकदी, रेशेदार व मसाला फसलें • पादप प्रजनन विधियाँ", status: "upcoming" },
+  { file: "test08.html", title: "संयुक्त मॉक टेस्ट #08", category: "संयुक्त टेस्ट", date: "12 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "जन-राष्ट्रवाद (1919–1942) व नेता • Direct-Indirect Speech • शुष्क खेती, GIS/SSNM • संकर ओज व CMS/CGMS", status: "upcoming" },
+  { file: "test09.html", title: "संयुक्त मॉक टेस्ट #09", category: "संयुक्त टेस्ट", date: "14 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "स्वतंत्रता-विभाजन व गुप्त-मुगल कला • Prepositions & Errors • उद्यानिकी आधार व प्रवर्धन • बीज प्रौद्योगिकी", status: "upcoming" },
+  { file: "test10.html", title: "संयुक्त मॉक टेस्ट #10", category: "संयुक्त टेस्ट", date: "16 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राजस्थान 41 ज़िले/7 संभाग व भौतिक प्रदेश • English Glossary • शुष्क व अर्ध-शुष्क फल • जैव प्रौद्योगिकी व CRISPR", status: "upcoming" },
+  { file: "test11.html", title: "संयुक्त मॉक टेस्ट #11", category: "संयुक्त टेस्ट", date: "18 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "अपवाह तंत्र व जलवायु • शृंखला, सादृश्यता व कोडिंग • उष्ण-उपोष्ण फल • पादप कार्यिकी: जल संबंध", status: "upcoming" },
+  { file: "test12.html", title: "संयुक्त मॉक टेस्ट #12", category: "संयुक्त टेस्ट", date: "20 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "मृदाएँ, वनस्पति व वन्यजीव • रक्त संबंध, दिशा व वेन आरेख • प्रमुख सब्जियाँ • प्रकाश संश्लेषण व श्वसन", status: "upcoming" },
+  { file: "test13.html", title: "संयुक्त मॉक टेस्ट #13", category: "संयुक्त टेस्ट", date: "22 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "कृषि, 20वीं पशुगणना व सिंचाई • न्याय निगमन व पहेलियाँ • पुष्प विज्ञान व औषधीय पौधे • पादप हार्मोन व दीप्तिकालिता", status: "upcoming" },
+  { file: "test14.html", title: "संयुक्त मॉक टेस्ट #14", category: "संयुक्त टेस्ट", date: "24 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "खनिज, ऊर्जा व उद्योग • माध्य, माध्यिका व बहुलक • फल-सब्जी परिरक्षण व PHT • कीट आकारिकी व लाभदायक कीट", status: "upcoming" },
+  { file: "test15.html", title: "संयुक्त मॉक टेस्ट #15", category: "संयुक्त टेस्ट", date: "26 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "जनगणना 2011, परिवहन व पर्यटन • संख्या पद्धति व घातांक • संरक्षित खेती (पॉलीहाउस) • फसलों व भंडारण के कीट", status: "upcoming" },
+  { file: "test16.html", title: "संयुक्त मॉक टेस्ट #16", category: "संयुक्त टेस्ट", date: "28 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "संविधान, मूल अधिकार व DPSP • बहुपद व रैखिक समीकरण • ऊतक संवर्धन व क्रायो • एकीकृत कीट प्रबंधन (IPM)", status: "upcoming" },
+  { file: "test17.html", title: "संयुक्त मॉक टेस्ट #17", category: "संयुक्त टेस्ट", date: "30 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "संघीय कार्यपालिका व संसद • क्षेत्रमिति (घन, बेलन, शंकु, गोला) • गाय-भैंस नस्लें व आवास • पादप रोग सिद्धांत व वर्ग", status: "upcoming" },
+  { file: "test18.html", title: "संयुक्त मॉक टेस्ट #18", category: "संयुक्त टेस्ट", date: "1 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "सर्वोच्च न्यायालय व आयोग • दैनिक रसायन विज्ञान • भेड़, बकरी, ऊँट व मुर्गीपालन • खरीफ, रबी व उद्यानिकी रोग", status: "upcoming" },
+  { file: "test19.html", title: "संयुक्त मॉक टेस्ट #19", category: "संयुक्त टेस्ट", date: "3 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "पंचायती राज (73वाँ) व 74वाँ संशोधन • भौतिक विज्ञान • पशु पोषण, राशन व साइलेज • IDM व मशरूम उत्पादन", status: "upcoming" },
+  { file: "test20.html", title: "संयुक्त मॉक टेस्ट #20", category: "संयुक्त टेस्ट", date: "5 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "शिक्षा मनोविज्ञान: विकास व अधिगम • जीव विज्ञान • पशु प्रजनन, AI व MOET • कृषि प्रसार शिक्षा व कार्यक्रम", status: "upcoming" },
+  { file: "test21.html", title: "संयुक्त मॉक टेस्ट #21", category: "संयुक्त टेस्ट", date: "7 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "किशोरावस्था, मानसिक स्वास्थ्य व EI • भारतीय ज्ञान प्रणाली (IKS) • दुग्ध विज्ञान व परीक्षण • PRA, SWOT व PERT", status: "upcoming" },
+  { file: "test22.html", title: "संयुक्त मॉक टेस्ट #22", category: "संयुक्त टेस्ट", date: "9 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "शैक्षिक प्रबंधन, POSDCORB व TQM • राजस्थान समसामयिकी 2026 • प्रमुख पशु रोग व टीकाकरण • कृषि उत्पादन अर्थशास्त्र", status: "upcoming" },
+  { file: "test23.html", title: "संयुक्त मॉक टेस्ट #23", category: "संयुक्त टेस्ट", date: "11 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "RSCERT, BSER, DIET व नवाचार • राष्ट्रीय समसामयिकी 2026 • 20वीं पशुगणना व योजनाएँ • कृषि विपणन (e-NAM) व वित्त", status: "upcoming" },
+  { file: "test24.html", title: "संयुक्त मॉक टेस्ट #24", category: "संयुक्त टेस्ट", date: "13 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "NEP-2020 एवं RTE-2009 • अंतर्राष्ट्रीय समसामयिकी 2026 • कृषि शिक्षाशास्त्र व ICT • कृषि सांख्यिकी (CRD/RBD/LSD)", status: "upcoming" }
 ];
 
-const CATEGORIES = ["सभी", "डेमो टेस्ट", "संयुक्त टेस्ट"];
-let activeCategory = "सभी";
+let allTests = MASTER_TESTS.map(t => Object.assign({}, t));
+let activeFilter = "लाइव टेस्ट";
 let searchQuery = "";
 
 function $(id) { return document.getElementById(id); }
@@ -361,21 +366,94 @@ function showToast(msg) {
   setTimeout(() => t.classList.add("hidden"), 2800);
 }
 
-function updateStats() {
-  $("statLive").textContent = TESTS.filter(t => t.status === "live").length;
-  $("statTotal").textContent = TESTS.length;
+function isLiveHost() {
+  const h = window.location.hostname || "";
+  return h.includes("github.io") || h.includes("netlify.app") || h.includes("pages.dev");
+}
+
+function formatExtraTitle(filename) {
+  return filename
+    .replace(/\.html$/i, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b\w/g, c => c.toUpperCase());
+}
+
+async function autoDetectUploadedTests() {
+  $("syncStatus").textContent = "🔄 नए अपलोड किए गए टेस्ट जाँचे जा रहे हैं...";
+  const foundFiles = new Set();
+
+  // 1. GitHub Public API से रिपॉजिटरी की सभी .html फ़ाइलें स्वचालित खोजें (अतिरिक्त नए टेस्ट भी अपने-आप जुड़ेंगे!)
+  try {
+    const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/`;
+    const res = await fetch(apiUrl, { headers: { "Accept": "application/vnd.github.v3+json" } });
+    if (res.ok) {
+      const items = await res.json();
+      if (Array.isArray(items)) {
+        items.forEach(item => {
+          if (item.type === "file" && /\.html$/i.test(item.name) && item.name.toLowerCase() !== "index.html") {
+            foundFiles.add(item.name);
+          }
+        });
+      }
+    }
+  } catch (e) {
+    // Offline/preview fallback handled below
+  }
+
+  // 2. यदि GitHub Pages पर हैं और API रेट-लिमिट हो, तो सीधे same-origin HEAD से भी जाँचें
+  if (foundFiles.size === 0 && isLiveHost()) {
+    await Promise.all(allTests.map(async (t) => {
+      try {
+        const r = await fetch("./" + t.file, { method: "HEAD", cache: "no-store" });
+        if (r.ok) foundFiles.add(t.file);
+      } catch (e) {}
+    }));
+  }
+
+  // स्थिति अपडेट करें
+  const knownFiles = new Set(allTests.map(t => t.file.toLowerCase()));
+  allTests.forEach(t => {
+    if (foundFiles.has(t.file)) {
+      t.status = "live";
+    }
+  });
+
+  // यदि यूज़र ने भविष्य में कोई अतिरिक्त .html फ़ाइल (जैसे test25.html या revision01.html) अपलोड की हो, तो उसका कार्ड भी अपने-आप बनाएँ!
+  foundFiles.forEach(fname => {
+    if (!knownFiles.has(fname.toLowerCase())) {
+      allTests.unshift({
+        file: fname,
+        title: "नया ऑनलाइन टेस्ट: " + formatExtraTitle(fname),
+        category: "अतिरिक्त टेस्ट",
+        date: "नया अपलोड",
+        questions: "ऑनलाइन",
+        marks: "RPSC पैटर्न",
+        time: "स्व-निर्धारित",
+        topics: "हाल ही में जोड़ा गया नया मॉक टेस्ट — सीधे खोलकर अभ्यास करें।",
+        status: "live"
+      });
+    }
+  });
+
+  const liveCount = allTests.filter(t => t.status === "live").length;
+  $("statLive").textContent = liveCount;
+  $("statTotal").textContent = allTests.length;
+  $("syncStatus").textContent = `✅ ऑटो-सिंक पूर्ण: ${liveCount} लाइव टेस्ट उपलब्ध (नया टेस्ट अपलोड होते ही अपने-आप जुड़ जाता है)`;
+  renderFilters();
+  renderTests();
 }
 
 function renderFilters() {
+  const filters = ["लाइव टेस्ट", "सभी (24+)", "आगामी"];
   const wrap = $("filterPills");
   wrap.innerHTML = "";
-  CATEGORIES.forEach(cat => {
+  filters.forEach(f => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "f-btn" + (activeCategory === cat ? " active" : "");
-    btn.textContent = cat;
+    btn.className = "f-btn" + (activeFilter === f ? " active" : "");
+    btn.textContent = f;
     btn.addEventListener("click", () => {
-      activeCategory = cat;
+      activeFilter = f;
       renderFilters();
       renderTests();
     });
@@ -385,15 +463,13 @@ function renderFilters() {
 
 function openTestFile(test) {
   if (test.status !== "live") {
-    showToast(`${test.title} — ${test.date} को लाइव होगा!`);
+    showToast(`${test.title} — ${test.date} को अपलोड होते ही अपने-आप चालू हो जाएगा!`);
     return;
   }
-  const host = window.location.hostname || "";
-  const proto = window.location.protocol || "";
-  if (host.includes("github.io") || host.includes("netlify.app") || host.includes("pages.dev") || proto === "file:") {
-    window.location.href = test.file;
+  if (isLiveHost() || window.location.protocol === "file:") {
+    window.location.href = "./" + test.file;
   } else {
-    showToast(`GitHub Pages पर अपलोड करने के बाद यह बटन सीधे "${test.file}" खोलेगा।`);
+    showToast(`GitHub Pages पर यह बटन सीधे "${test.file}" खोलेगा।`);
   }
 }
 
@@ -402,10 +478,24 @@ function renderTests() {
   grid.innerHTML = "";
   const q = searchQuery.trim().toLowerCase();
 
-  const list = TESTS.filter(t => {
-    const matchCat = activeCategory === "सभी" || t.category === activeCategory;
-    const matchQ = !q || t.title.toLowerCase().includes(q) || t.topics.toLowerCase().includes(q) || t.date.toLowerCase().includes(q);
-    return matchCat && matchQ;
+  // लाइव टेस्ट हमेशा ऊपर दिखें
+  const sorted = allTests.slice().sort((a, b) => {
+    if (a.status === b.status) return 0;
+    return a.status === "live" ? -1 : 1;
+  });
+
+  const list = sorted.filter(t => {
+    const matchF =
+      activeFilter === "सभी (24+)" ||
+      (activeFilter === "लाइव टेस्ट" && t.status === "live") ||
+      (activeFilter === "आगामी" && t.status !== "live");
+    const matchQ =
+      !q ||
+      t.title.toLowerCase().includes(q) ||
+      t.topics.toLowerCase().includes(q) ||
+      t.date.toLowerCase().includes(q) ||
+      t.file.toLowerCase().includes(q);
+    return matchF && matchQ;
   });
 
   if (list.length === 0) {
@@ -430,11 +520,11 @@ function renderTests() {
       <div>
         <div class="t-meta">
           <span>📅 ${t.date}</span>
-          <span>📝 ${t.questions} प्रश्न (${t.marks} अंक)</span>
+          <span>📝 ${t.questions} प्रश्न</span>
           <span>⏱ ${t.time}</span>
         </div>
-        <button type="button" class="t-btn ${isLive ? "t-btn-live" : "t-btn-up"}" style="margin-top:10px;">
-          ${isLive ? "🚀 टेस्ट शुरू करें →" : "⏰ निर्धारित समय पर लाइव होगा"}
+        <button type="button" class="t-btn ${isLive ? "t-btn-live" : "t-btn-up"}">
+          ${isLive ? "🚀 टेस्ट शुरू करें →" : "⏰ अपलोड होते ही लाइव होगा"}
         </button>
       </div>
     `;
@@ -454,9 +544,14 @@ $("searchInput").addEventListener("input", (e) => {
   renderTests();
 });
 
-updateStats();
+$("refreshBtn").addEventListener("click", () => {
+  autoDetectUploadedTests();
+  showToast("रिपॉजिटरी से नए टेस्ट जाँचे गए!");
+});
+
 renderFilters();
 renderTests();
+autoDetectUploadedTests();
 </script>
 </body>
 </html>
