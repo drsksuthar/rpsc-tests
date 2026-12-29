@@ -1,0 +1,27 @@
+{
+  "repository": {
+    "owner": "drsksuthar",
+    "name": "rpsc-tests",
+    "branch": "main",
+    "pagesUrl": "https://drsksuthar.github.io/rpsc-tests/"
+  },
+  "sync": {
+    "intervalMinutes": 5,
+    "cacheTtlMs": 300000,
+    "allowedTestPattern": "^(demo|test\\d+|rpsc[_-].+|mock[_-].+)\\.(html|json)$",
+    "ignoreFiles": [
+      "index.html",
+      "404.html",
+      "admin.html"
+    ],
+    "rateLimitFallback": "same-origin HEAD check + cached list"
+  },
+  "campaign": {
+    "name": "RPSC 1st Grade 48-Day Combined Syllabus Campaign",
+    "prepStartDate": "2026-12-28",
+    "firstTestDate": "2026-12-29T18:00:00+05:30",
+    "lastTestDate": "2027-02-13T18:00:00+05:30",
+    "totalCombinedTests": 24,
+    "cadenceDays": 2
+  }
+}

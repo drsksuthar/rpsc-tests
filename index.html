@@ -1,369 +1,1815 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RPSC स्कूल व्याख्याता (1st Grade) — ऑटोमैटिक ऑनलाइन टेस्ट पोर्टल</title>
+<title>RPSC स्कूल व्याख्याता (1st Grade) — प्रोफेशनल ऑनलाइन CBT परीक्षा पोर्टल | @akshiclasses & @Agroroom</title>
+<meta name="description" content="RPSC 1st Grade (स्कूल व्याख्याता) 48-दिवसीय संयुक्त मॉक टेस्ट पोर्टल (पेपर-I + कृषि पेपर-II), वास्तविक CBT परीक्षा इंजन, 5-विकल्प OMR पैटर्न, विस्तृत रिजल्ट व पूरा 24-टेस्ट सिलेबस।">
+<link rel="canonical" href="https://drsksuthar.github.io/rpsc-tests/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन CBT परीक्षा पोर्टल">
+<meta property="og:description" content="24 संयुक्त मॉक टेस्ट (28 दिसंबर 2026 – 13 फरवरी 2027), वास्तविक CBT इंजन, विस्तृत पेपर-I/II रिजल्ट व सिलेबस।">
+<meta property="og:url" content="https://drsksuthar.github.io/rpsc-tests/">
 <style>
   :root {
-    --primary: #047857;
+    --primary: #059669;
     --primary-dark: #064e3b;
-    --primary-light: #ecfdf5;
+    --primary-soft: #ecfdf5;
     --accent: #f59e0b;
-    --accent-light: #fffbeb;
-    --blue: #1d4ed8;
-    --blue-light: #eff6ff;
+    --accent-soft: #fffbeb;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
     --bg: #f1f5f9;
-    --card: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
     --text: #0f172a;
     --muted: #475569;
-    --border: #cbd5e1;
+    --border: #e2e8f0;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --primary: #10b981;
+    --primary-dark: #34d399;
+    --primary-soft: rgba(16, 185, 129, 0.14);
+    --accent: #fbbf24;
+    --accent-soft: rgba(251, 191, 36, 0.12);
+    --blue: #60a5fa;
+    --blue-soft: rgba(96, 165, 250, 0.14);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167, 139, 250, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(248, 113, 113, 0.14);
+    --bg: #0b1320;
+    --surface: #111c2e;
+    --surface-2: #17243a;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #23334d;
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
   }
-  .hero {
-    background: linear-gradient(135deg, #052e16 0%, #065f46 60%, #0f766e 100%);
-    color: #ffffff;
-    padding: 22px 16px 28px;
-    border-bottom: 3px solid var(--accent);
-  }
-  .hero-inner { max-width: 960px; margin: 0 auto; }
-  .brand-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .channel-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-  .ch-pill {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(251,191,36,0.6);
-    color: #fef08a;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 800;
-  }
-  .live-badge {
-    background: #10b981;
-    color: #052e16;
-    padding: 4px 11px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 900;
-  }
-  .hero h1 { font-size: 23px; font-weight: 900; line-height: 1.25; margin-bottom: 5px; }
-  .hero p { font-size: 13.5px; color: #d1fae5; max-width: 720px; }
-
-  .stats-strip {
-    max-width: 960px;
-    margin: -16px auto 16px;
-    padding: 0 12px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-    gap: 10px;
-  }
-  .stat-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
-  }
-  .stat-val { font-size: 19px; font-weight: 900; color: var(--primary-dark); }
-  .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
-
-  .container { max-width: 960px; margin: 0 auto; padding: 0 12px 36px; }
   .hidden { display: none !important; }
 
-  .guide-toggle {
-    width: 100%;
-    background: var(--accent-light);
-    border: 1.5px solid #fcd34d;
-    border-radius: 12px;
-    padding: 12px 16px;
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #052e16 0%, #065f46 55%, #047857 100%);
+    color: #ffffff;
+    padding: 16px 16px 54px;
+    border-bottom: 4px solid #f59e0b;
+  }
+  .hero-inner { max-width: 1060px; margin: 0 auto; }
+  .nav-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 800;
-    color: #92400e;
-    cursor: pointer;
-    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .logo-box {
+    width: 38px; height: 38px; border-radius: 11px;
+    background: rgba(255,255,255,0.14); border: 1.5px solid #fbbf24;
+    display: flex; align-items: center; justify-content: center; font-size: 19px;
+  }
+  .brand-names { display: flex; gap: 7px; flex-wrap: wrap; }
+  .ch-pill {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(251,191,36,0.45);
+    color: #fef3c7; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  }
+  .nav-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+  .icon-btn {
+    background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.24);
+    color: #ffffff; border-radius: 10px; padding: 7px 11px;
+    font-size: 12.4px; font-weight: 700; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px; transition: background 0.15s;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.24); }
+
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 18px; align-items: center; }
+  .hero h1 { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 7px; }
+  .hero-sub { font-size: 13.5px; color: #d1fae5; max-width: 570px; }
+
+  .countdown-card {
+    background: rgba(2, 44, 34, 0.54); border: 1px solid rgba(251, 191, 36, 0.42);
+    border-radius: 14px; padding: 12px 14px; text-align: center;
+  }
+  .cd-label { font-size: 11.4px; color: #fde68a; font-weight: 800; margin-bottom: 3px; }
+  .cd-next-name { font-size: 13.2px; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+  .cd-digits { display: flex; justify-content: center; gap: 7px; }
+  .cd-unit { background: rgba(255,255,255,0.12); border-radius: 9px; padding: 6px 8px; min-width: 50px; }
+  .cd-num { font-size: 17px; font-weight: 900; color: #ffffff; line-height: 1.1; }
+  .cd-txt { font-size: 10px; color: #a7f3d0; font-weight: 700; margin-top: 2px; }
+  .cd-syl-btn {
+    margin-top: 9px; width: 100%; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.16);
+    color: #ffffff; font-size: 12.4px; font-weight: 800; font-family: inherit; cursor: pointer;
+  }
+  .cd-syl-btn:hover { background: rgba(255,255,255,0.26); }
+
+  /* MAIN CONTAINER */
+  .container { max-width: 1060px; margin: -32px auto 40px; padding: 0 16px; position: relative; z-index: 2; }
+
+  /* RESUME BANNER */
+  .resume-banner {
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #ffffff; border-radius: 14px; padding: 12px 16px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .resume-banner b { font-size: 14px; }
+  .resume-actions { display: flex; gap: 8px; }
+
+  /* OVERVIEW CARD */
+  .overview-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 15px 18px; box-shadow: var(--shadow); margin-bottom: 14px;
+  }
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat-mini {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 11px; padding: 9px 10px; text-align: center;
+  }
+  .stat-val { font-size: 18.5px; font-weight: 900; color: var(--primary); }
+  .stat-lbl { font-size: 11.4px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .prog-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.6px; font-weight: 800; margin-bottom: 6px; gap: 8px; flex-wrap: wrap;
+  }
+  .prog-track { height: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #f59e0b); border-radius: 999px; transition: width 0.35s ease; }
+  .analytics-strip {
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+    font-size: 12.4px; color: var(--muted);
+  }
+  .weak-pill {
+    background: var(--danger-soft); color: var(--danger);
+    padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 11.6px;
+  }
+  .trend-pill {
+    background: var(--primary-soft); color: var(--primary);
+    padding: 3px 9px; border-radius: 999px; font-weight: 800; font-size: 11.6px;
+  }
+
+  /* GUIDE ACCORDION */
+  .guide-toggle {
+    width: 100%; background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.38);
+    color: var(--text); border-radius: 12px; padding: 10px 14px;
+    font-size: 13.4px; font-weight: 800; font-family: inherit;
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer; margin-bottom: 14px;
   }
   .guide-content {
-    background: #ffffff;
-    border: 1.5px solid #fde68a;
-    border-radius: 12px;
-    padding: 14px 18px;
-    margin-top: -6px;
-    margin-bottom: 14px;
-    font-size: 13.5px;
-    color: #334155;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-top: -8px; margin-bottom: 14px; font-size: 13px; color: var(--muted);
   }
-  .guide-content ol { padding-left: 18px; }
+  .guide-content ol { margin-left: 18px; }
   .guide-content li { margin-bottom: 5px; }
 
+  /* CONTROLS */
   .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px;
   }
-  .filter-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
   .f-btn {
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border);
-    background: #ffffff;
-    color: #334155;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
+    padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 12.8px; font-weight: 700;
+    font-family: inherit; cursor: pointer; transition: all 0.15s;
   }
   .f-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
-  .search-input {
-    padding: 8px 13px;
-    border-radius: 999px;
-    border: 1.5px solid var(--border);
-    font-size: 13.5px;
-    font-family: inherit;
-    min-width: 210px;
-    flex: 1;
-    max-width: 300px;
-    outline: none;
+  .right-controls { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; justify-content: flex-end; min-width: 240px; }
+  .subj-select, .search-input {
+    padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 12.8px; font-family: inherit; outline: none;
   }
-  .search-input:focus { border-color: var(--primary); }
+  .search-input { flex: 1; min-width: 165px; max-width: 260px; }
+  .subj-select:focus, .search-input:focus { border-color: var(--primary); }
 
+  /* SYNC STATUS */
   .sync-bar {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: 12.2px; color: var(--muted); margin-bottom: 12px; padding: 7px 12px;
+    border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
   }
+  .sync-bar.err { background: var(--danger-soft); border-color: rgba(220,38,38,0.3); color: var(--danger); }
   .refresh-btn {
-    background: #e2e8f0;
-    border: none;
-    border-radius: 8px;
-    padding: 5px 11px;
-    font-size: 12px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    color: #0f172a;
+    background: var(--surface-2); border: 1.5px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
-  .refresh-btn:hover { background: #cbd5e1; }
 
-  .test-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
-    gap: 14px;
+  /* SKELETON */
+  .skeleton-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .skel-card {
+    height: 190px; border-radius: 15px; border: 1px solid var(--border);
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+    background-size: 200% 100%; animation: shimmer 1.2s infinite;
   }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* TEST CARDS */
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; }
   .t-card {
-    background: var(--card);
-    border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 11px;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    transition: transform 0.12s;
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 15px;
+    padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    justify-content: space-between; gap: 10px; transition: transform 0.15s, border-color 0.15s;
   }
-  .t-card.live { border-top: 4px solid #10b981; }
-  .t-card.upcoming { border-top: 4px solid #94a3b8; opacity: 0.88; }
-  .t-card:hover { transform: translateY(-2px); }
-  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
-  .tag-live { background: #d1fae5; color: #065f46; }
-  .tag-up { background: #e2e8f0; color: #475569; }
-  .tag-cat { background: var(--blue-light); color: #1e40af; }
-  .t-title { font-size: 16px; font-weight: 900; color: #0f172a; margin: 5px 0 4px; }
-  .t-topics { font-size: 12.8px; color: #334155; line-height: 1.46; }
+  .t-card.live { border-top: 4px solid var(--primary); }
+  .t-card.live:hover { transform: translateY(-2px); border-color: var(--primary); }
+  .t-card.upcoming { border-top: 4px solid var(--border); }
+  .t-card.done { border-top: 4px solid var(--accent); }
+  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .tag-cat { background: var(--blue-soft); color: var(--blue); }
+  .tag-live { background: var(--primary-soft); color: var(--primary); }
+  .tag-up { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+  .tag-done { background: var(--accent-soft); color: #b45309; }
+  [data-theme="dark"] .tag-done { color: #fbbf24; }
+  .t-title { font-size: 16px; font-weight: 900; color: var(--text); margin: 5px 0 6px; }
+  .paper-box { display: flex; flex-direction: column; gap: 5px; font-size: 12.1px; line-height: 1.45; }
+  .paper-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; color: var(--text); }
+  .paper-row.p1 { border-left: 3px solid var(--blue); }
+  .paper-row.p2 { border-left: 3px solid var(--primary); }
+  .score-badge {
+    background: var(--primary-soft); border: 1px solid var(--primary); color: var(--primary);
+    font-size: 12px; font-weight: 800; border-radius: 8px; padding: 5px 9px; margin-top: 6px;
+  }
   .t-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-size: 11.8px;
-    color: var(--muted);
-    font-weight: 700;
-    padding-top: 8px;
-    border-top: 1px dashed #e2e8f0;
+    display: flex; flex-wrap: wrap; gap: 9px; font-size: 11.8px; color: var(--muted);
+    font-weight: 700; padding-top: 8px; border-top: 1px dashed var(--border);
   }
+  .card-actions { display: flex; gap: 7px; margin-top: 9px; }
   .t-btn {
-    width: 100%;
-    padding: 10px 14px;
-    border-radius: 10px;
-    border: none;
-    font-size: 13.8px;
-    font-weight: 800;
-    font-family: inherit;
-    cursor: pointer;
-    margin-top: 9px;
+    flex: 1; padding: 9px 11px; border-radius: 10px; border: none; font-size: 13px;
+    font-weight: 800; font-family: inherit; cursor: pointer; transition: opacity 0.15s;
   }
-  .t-btn-live { background: var(--primary); color: #ffffff; }
-  .t-btn-live:hover { background: var(--primary-dark); }
-  .t-btn-up { background: #e2e8f0; color: #475569; }
-
+  .t-btn-live { background: linear-gradient(135deg, #059669, #047857); color: #ffffff; }
+  .t-btn-live:hover { opacity: 0.92; }
+  .t-btn-syl { background: var(--blue-soft); color: var(--blue); border: 1.5px solid rgba(37, 99, 235, 0.25); }
+  .t-btn-up { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+  .t-btn-danger { background: var(--danger); color: #ffffff; }
+  .t-btn-purple { background: var(--purple-soft); color: var(--purple); border: 1.5px solid rgba(124, 58, 237, 0.28); }
+  .mini-act-btn {
+    width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 14.5px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  .mini-act-btn.checked { background: var(--accent-soft); border-color: var(--accent); }
   .empty-state {
-    text-align: center;
-    padding: 32px 16px;
-    background: #fff;
-    border-radius: 12px;
-    border: 1px dashed var(--border);
-    color: var(--muted);
-    font-weight: 700;
+    text-align: center; padding: 34px 16px; background: var(--surface);
+    border-radius: 14px; border: 1.5px dashed var(--border); color: var(--muted); font-weight: 700;
   }
+
+  /* ================= CBT EXAM ENGINE VIEW ================= */
+  .cbt-shell { max-width: 1120px; margin: 0 auto; padding: 14px 16px 36px; }
+  .cbt-topbar {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow); margin-bottom: 14px;
+    position: sticky; top: 8px; z-index: 20;
+  }
+  .cbt-title-wrap h2 { font-size: 16.5px; font-weight: 900; }
+  .cbt-title-wrap small { font-size: 12px; color: var(--muted); font-weight: 700; }
+  .cbt-timer-box {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .timer-pill {
+    background: #064e3b; color: #ffffff; font-size: 16px; font-weight: 900;
+    padding: 7px 14px; border-radius: 10px; font-variant-numeric: tabular-nums;
+  }
+  .timer-pill.low { background: var(--danger); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.72; } }
+
+  .cbt-grid { display: grid; grid-template-columns: 1fr 290px; gap: 14px; align-items: start; }
+  .q-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .q-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .q-num-badge { background: var(--primary); color: #fff; font-weight: 900; font-size: 13px; padding: 4px 11px; border-radius: 8px; }
+  .q-text { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 16px; line-height: 1.65; }
+  .opts-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 11px 13px; border-radius: 11px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 14.2px; font-family: inherit; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 10px; transition: all 0.14s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected { background: var(--primary-soft); border-color: var(--primary); font-weight: 800; }
+  .opt-btn.opt-e { border-style: dashed; }
+  .opt-btn.opt-e.selected { background: var(--blue-soft); border-color: var(--blue); border-style: solid; }
+  .opt-ltr {
+    width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 900; flex: none; background: var(--surface);
+  }
+  .opt-btn.selected .opt-ltr { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .opt-btn.opt-e.selected .opt-ltr { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  .q-footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding-top: 12px; border-top: 1px solid var(--border);
+  }
+  .q-footer-group { display: flex; gap: 7px; flex-wrap: wrap; }
+
+  /* PALETTE */
+  .palette-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 15px; box-shadow: var(--shadow);
+  }
+  .palette-panel h3 { font-size: 14.5px; font-weight: 900; margin-bottom: 10px; }
+  .pal-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.2px; color: var(--muted); margin-bottom: 12px; font-weight: 700; }
+  .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+  .pal-btn {
+    height: 36px; border-radius: 8px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 800;
+    font-family: inherit; cursor: pointer;
+  }
+  .pal-btn.cur { outline: 2.5px solid var(--text); outline-offset: 1px; }
+  .pal-btn.st-ans { background: #10b981; color: #fff; border-color: #059669; }
+  .pal-btn.st-unans { background: #ef4444; color: #fff; border-color: #dc2626; }
+  .pal-btn.st-mark { background: #7c3aed; color: #fff; border-color: #6d28d9; }
+  .pal-btn.st-ansmark { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+  .pal-btn.st-opte { background: #0ea5e9; color: #fff; border-color: #0284c7; }
+
+  /* ================= RESULT VIEW ================= */
+  .res-shell { max-width: 1020px; margin: 16px auto 40px; padding: 0 16px; }
+  .res-hero {
+    background: linear-gradient(135deg, #064e3b, #047857); color: #fff;
+    border-radius: 16px; padding: 20px; margin-bottom: 14px; text-align: center;
+  }
+  .res-big-score { font-size: 36px; font-weight: 900; margin: 6px 0; }
+  .res-sub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .paper-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .rev-card {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 13px;
+    padding: 14px; margin-bottom: 10px;
+  }
+  .rev-card.ok { border-left: 5px solid var(--primary); }
+  .rev-card.bad { border-left: 5px solid var(--danger); }
+  .rev-card.skip { border-left: 5px solid var(--blue); }
+  .rev-exp {
+    background: var(--surface-2); border-radius: 9px; padding: 9px 11px;
+    font-size: 12.8px; color: var(--muted); margin-top: 8px;
+  }
+
+  /* MODALS */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.68);
+    display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+  }
+  .modal {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    max-width: 470px; width: 100%; max-height: 90vh; overflow-y: auto;
+    padding: 18px 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.38);
+  }
+  .syl-modal { max-width: 540px; }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .modal h3 { font-size: 16.5px; font-weight: 900; color: var(--text); }
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .calc-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .calc-field input {
+    width: 100%; padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 14.5px; font-weight: 800; font-family: inherit; outline: none;
+  }
+  .calc-warn {
+    background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.35); color: var(--danger);
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; margin-bottom: 10px;
+  }
+  .calc-result {
+    background: var(--primary-soft); border: 1.5px solid var(--primary); border-radius: 12px;
+    padding: 11px; text-align: center; margin-bottom: 12px;
+  }
+  .calc-score { font-size: 24px; font-weight: 900; color: var(--primary); }
+  .calc-detail { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .syl-meta-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; font-size: 12.2px; font-weight: 700; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 11px;
+  }
+  .syl-section { border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-bottom: 9px; background: var(--surface-2); }
+  .syl-section.p1 { border-left: 4px solid var(--blue); }
+  .syl-section.p2 { border-left: 4px solid var(--primary); }
+  .syl-sec-title { font-size: 12.2px; font-weight: 900; margin-bottom: 6px; }
+  .syl-section.p1 .syl-sec-title { color: var(--blue); }
+  .syl-section.p2 .syl-sec-title { color: var(--primary); }
+  .syl-list { margin-left: 18px; font-size: 13.2px; color: var(--text); line-height: 1.5; }
+  .syl-note { font-size: 11.8px; color: var(--muted); margin: 6px 0 11px; }
+  .syl-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .backup-box {
+    width: 100%; min-height: 82px; padding: 9px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 11.8px; font-family: monospace; margin: 8px 0 10px; resize: vertical;
+  }
+
   footer {
-    text-align: center;
-    padding: 18px 12px;
-    font-size: 12.5px;
-    color: var(--muted);
-    border-top: 1px solid #e2e8f0;
-    margin-top: 24px;
+    text-align: center; padding: 18px 12px; font-size: 12.2px; color: var(--muted);
+    border-top: 1px solid var(--border); margin-top: 24px;
   }
   .toast {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    z-index: 60;
-    max-width: 92vw;
-    text-align: center;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; z-index: 60; max-width: 92vw; text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
   }
-  @media (max-width: 600px) {
-    .hero h1 { font-size: 19.5px; }
-    .search-input { max-width: 100%; width: 100%; }
+  @media (max-width: 820px) {
+    .hero-grid, .cbt-grid, .paper-split { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 20px; }
+    .right-controls { width: 100%; }
+    .search-input { max-width: 100%; }
+  }
+  @media print {
+    .no-print, .hero, footer, .toast { display: none !important; }
+    body { background: #fff; color: #000; }
+    .res-shell { margin: 0; padding: 0; max-width: 100%; }
+    .rev-card { break-inside: avoid; border: 1px solid #ccc; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="hero-inner">
-    <div class="brand-row">
-      <div class="channel-pills">
-        <span class="ch-pill">📚 @akshiclasses (Paper-I)</span>
-        <span class="ch-pill">🌿 @Agroroom (कृषि Paper-II)</span>
+<!-- ================= PORTAL DASHBOARD VIEW ================= -->
+<div id="portalView">
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="nav-bar">
+        <div class="brand-wrap">
+          <div class="logo-box">🌿</div>
+          <div class="brand-names">
+            <span class="ch-pill">📚 @akshiclasses</span>
+            <span class="ch-pill">🌱 @Agroroom</span>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <button id="openCalcBtn" class="icon-btn" type="button">🧮 स्कोर कैलकुलेटर</button>
+          <button id="openBackupBtn" class="icon-btn" type="button">💾 प्रगति बैकअप</button>
+          <button id="sharePortalBtn" class="icon-btn" type="button">📤 लिंक शेयर</button>
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="थीम बदलें">🌙</button>
+        </div>
       </div>
-      <span class="live-badge">⚡ ऑटो-अपडेट पोर्टल</span>
+
+      <div class="hero-grid">
+        <div>
+          <h1>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन CBT परीक्षा पोर्टल</h1>
+          <p class="hero-sub">48-दिवसीय संपूर्ण सिलेबस अभियान (28 दिसंबर 2026 तैयारी प्रारंभ – 13 फरवरी 2027 • 24 संयुक्त टेस्ट, हर दूसरे दिन शाम 6:00 बजे)।</p>
+        </div>
+        <div class="countdown-card">
+          <div class="cd-label">⏳ अगला निर्धारित टेस्ट</div>
+          <div class="cd-next-name" id="cdNextName">संयुक्त मॉक टेस्ट #01</div>
+          <div class="cd-digits">
+            <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-txt">दिन</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-txt">घंटे</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-txt">मिनट</div></div>
+            <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-txt">सेकंड</div></div>
+          </div>
+          <button id="cdSylBtn" class="cd-syl-btn" type="button">📖 अगले टेस्ट का सिलेबस देखें</button>
+        </div>
+      </div>
     </div>
-    <h1>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन टेस्ट पोर्टल</h1>
-    <p>48-दिवसीय संपूर्ण सिलेबस अभियान (24 संयुक्त टेस्ट) — जैसे ही नया टेस्ट अपलोड होता है, वह यहाँ अपने-आप लाइव दिखने लगता है।</p>
+  </header>
+
+  <main class="container">
+    <!-- RESUME UNFINISHED ATTEMPT BANNER -->
+    <div id="resumeBanner" class="resume-banner hidden">
+      <div>
+        <b>♻️ आपका एक अधूरा CBT टेस्ट सुरक्षित है!</b>
+        <div id="resumeDetail" style="font-size:12.5px;opacity:0.92;"></div>
+      </div>
+      <div class="resume-actions">
+        <button id="resumeNowBtn" class="icon-btn" type="button" style="background:#fff;color:#1d4ed8;border:none;">▶ जारी रखें</button>
+        <button id="discardResumeBtn" class="icon-btn" type="button">✕ रद्द करें</button>
+      </div>
+    </div>
+
+    <!-- PROGRESS & ANALYTICS -->
+    <section class="overview-card">
+      <div class="stats-row">
+        <div class="stat-mini"><div class="stat-val" id="statLive">1</div><div class="stat-lbl">लाइव टेस्ट</div></div>
+        <div class="stat-mini"><div class="stat-val" id="statDone">0</div><div class="stat-lbl">आपके पूर्ण टेस्ट</div></div>
+        <div class="stat-mini"><div class="stat-val" id="statAvg">—</div><div class="stat-lbl">आपका औसत स्कोर</div></div>
+        <div class="stat-mini"><div class="stat-val" id="statBest">—</div><div class="stat-lbl">सर्वश्रेष्ठ स्कोर</div></div>
+      </div>
+      <div class="prog-head">
+        <span id="progressLabel">🎯 आपकी 48-दिवसीय तैयारी प्रगति: 0 / 24 संयुक्त टेस्ट पूर्ण</span>
+        <span id="progressPct" style="color:var(--primary);">0%</span>
+      </div>
+      <div class="prog-track"><div id="progressFill" class="prog-fill"></div></div>
+      <div id="analyticsStrip" class="analytics-strip">
+        <span id="trendText">📊 पहले टेस्ट के बाद आपका स्कोर ट्रेंड और कमजोर विषय यहाँ अपने-आप दिखेंगे।</span>
+        <span id="weakWrap"></span>
+      </div>
+    </section>
+
+    <!-- GUIDE -->
+    <button id="guideToggleBtn" class="guide-toggle" type="button">
+      <span>📌 ऑनलाइन CBT परीक्षा कैसे दें? (नए छात्रों के लिए 4 सरल नियम)</span>
+      <span id="guideArrow">▼</span>
+    </button>
+    <div id="guideBox" class="guide-content hidden">
+      <ol>
+        <li>किसी भी आगामी टेस्ट का पूरा सिलेबस देखने के लिए <b>📖 सिलेबस देखें</b> पर टैप करें।</li>
+        <li>लाइव टेस्ट पर <b>🚀 टेस्ट शुरू करें →</b> दबाएँ — वास्तविक CBT टाइमर और प्रश्न पैलेट खुल जाएगा।</li>
+        <li>प्रत्येक उत्तर चुनते ही स्वतः सेव होता है; पेज रीफ्रेश या नेटवर्क कटने पर भी समय व उत्तर सुरक्षित रहते हैं।</li>
+        <li>टेस्ट सबमिट होते ही पेपर-I/II का अलग स्कोर, विषयवार विश्लेषण और PDF रिजल्ट तुरंत मिलता है।</li>
+      </ol>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="controls-bar">
+      <div id="filterPills" class="filter-pills"></div>
+      <div class="right-controls">
+        <select id="subjectSelect" class="subj-select" aria-label="विषय चुनें">
+          <option value="ALL">📚 सभी 17 विषय</option>
+          <option value="इतिहास">इतिहास</option>
+          <option value="हिन्दी">हिन्दी</option>
+          <option value="English">English</option>
+          <option value="भूगोल">भूगोल (राजस्थान)</option>
+          <option value="राजव्यवस्था">राजव्यवस्था</option>
+          <option value="गणित/रीजनिंग">गणित / रीजनिंग</option>
+          <option value="सामान्य विज्ञान">सामान्य विज्ञान</option>
+          <option value="मनोविज्ञान/प्रबंधन">मनोविज्ञान / प्रबंधन</option>
+          <option value="समसामयिकी">समसामयिकी</option>
+          <option value="सस्य विज्ञान">सस्य विज्ञान</option>
+          <option value="मृदा विज्ञान">मृदा विज्ञान</option>
+          <option value="उद्यानिकी">उद्यानिकी</option>
+          <option value="पशुपालन">पशुपालन</option>
+          <option value="आनुवंशिकी/प्रजनन/बायोटेक">आनुवंशिकी / प्रजनन</option>
+          <option value="पादप कार्यिकी">पादप कार्यिकी</option>
+          <option value="कीट व रोग विज्ञान">कीट एवं रोग विज्ञान</option>
+          <option value="प्रसार/अर्थशास्त्र/सांख्यिकी">प्रसार / अर्थशास्त्र / सांख्यिकी</option>
+        </select>
+        <input id="searchInput" class="search-input" type="search" placeholder="🔍 टेस्ट नंबर या टॉपिक खोजें...">
+      </div>
+    </div>
+
+    <div id="syncBar" class="sync-bar">
+      <span id="syncStatus">उपलब्ध टेस्ट जाँचे जा रहे हैं...</span>
+      <button id="refreshBtn" class="refresh-btn" type="button">🔄 नए टेस्ट जाँचें</button>
+    </div>
+
+    <div id="skeletonGrid" class="skeleton-grid hidden">
+      <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
+    </div>
+
+    <div id="testGrid" class="test-grid"></div>
+    <div id="emptyState" class="empty-state hidden">इस श्रेणी, विषय या खोज में कोई टेस्ट नहीं मिला।</div>
+  </main>
+
+  <footer>
+    RPSC 1st Grade ऑनलाइन CBT परीक्षा पोर्टल • <b>@akshiclasses</b> एवं <b>@Agroroom</b> • वास्तविक CBT इंजन व ऑटो-सिंक सक्रिय
+  </footer>
+</div>
+
+<!-- ================= CBT EXAM ENGINE VIEW ================= -->
+<div id="examView" class="cbt-shell hidden">
+  <div class="cbt-topbar">
+    <div class="cbt-title-wrap">
+      <h2 id="examTitle">मॉडल डेमो टेस्ट</h2>
+      <small id="examSubInfo">RPSC 5-विकल्प OMR पैटर्न • ऑटो-सेव सक्रिय</small>
+    </div>
+    <div class="cbt-timer-box">
+      <div id="examTimer" class="timer-pill">20:00</div>
+      <button id="examSubmitOpenBtn" class="t-btn t-btn-danger" type="button" style="flex:none;padding:8px 14px;">✅ टेस्ट सबमिट करें</button>
+    </div>
   </div>
-</header>
 
-<section class="stats-strip">
-  <div class="stat-card"><div class="stat-val" id="statLive">1</div><div class="stat-lbl">लाइव टेस्ट उपलब्ध</div></div>
-  <div class="stat-card"><div class="stat-val" id="statTotal">25</div><div class="stat-lbl">कुल निर्धारित टेस्ट</div></div>
-  <div class="stat-card"><div class="stat-val">5-विकल्प</div><div class="stat-lbl">RPSC OMR पैटर्न</div></div>
-  <div class="stat-card"><div class="stat-val">1/3 (-0.67)</div><div class="stat-lbl">नेगेटिव मार्किंग</div></div>
-</section>
+  <div class="cbt-grid">
+    <section class="q-panel">
+      <div class="q-head">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="qNumBadge" class="q-num-badge">प्रश्न 1 / 20</span>
+          <span id="qPaperTag" class="tag tag-cat">Paper-I</span>
+          <span id="qSubjTag" class="tag tag-live">इतिहास</span>
+        </div>
+        <span style="font-size:12px;font-weight:800;color:var(--muted);">+2 सही | -0.67 गलत</span>
+      </div>
 
-<main class="container">
-  <button id="guideToggleBtn" class="guide-toggle" type="button">
-    <span>📌 ऑनलाइन टेस्ट कैसे दें? (नए छात्रों के लिए 4 सरल नियम)</span>
-    <span id="guideArrow">▼</span>
-  </button>
-  <div id="guideBox" class="guide-content hidden">
-    <ol>
-      <li>नीचे दिए गए किसी भी <b>● लाइव है</b> टेस्ट पर <b>टेस्ट शुरू करें →</b> बटन दबाएँ।</li>
-      <li>अपना नाम लिखें (वैकल्पिक) और टेस्ट शुरू करें — टाइमर अपने-आप चल पड़ेगा।</li>
-      <li>प्रश्न न आने पर खाली न छोड़ें — <b>विकल्प (E) अनुत्तरित प्रश्न</b> चुनें (10% से अधिक खाली छोड़ने पर RPSC नियम अनुसार चेतावनी आती है)।</li>
-      <li>सबमिट करते ही स्कोरकार्ड व विस्तृत हिंदी व्याख्या खुलेगी; <b>स्कोर कॉपी करें</b> बटन से अपना परिणाम WhatsApp ग्रुप में शेयर करें।</li>
-    </ol>
+      <div id="qText" class="q-text"></div>
+      <div id="optsList" class="opts-list"></div>
+
+      <div class="q-footer">
+        <div class="q-footer-group">
+          <button id="prevQBtn" class="t-btn t-btn-up" type="button" style="flex:none;padding:9px 14px;">← पिछला</button>
+          <button id="clearAnsBtn" class="t-btn t-btn-up" type="button" style="flex:none;padding:9px 13px;">🧹 उत्तर हटाएँ</button>
+          <button id="markRevBtn" class="t-btn t-btn-purple" type="button" style="flex:none;padding:9px 13px;">🚩 समीक्षा हेतु</button>
+        </div>
+        <button id="nextQBtn" class="t-btn t-btn-live" type="button" style="flex:none;padding:9px 18px;">अगला प्रश्न →</button>
+      </div>
+    </section>
+
+    <aside class="palette-panel">
+      <h3>🧭 प्रश्न नेविगेशन पैलेट</h3>
+      <div class="pal-legend">
+        <span><i class="leg-dot" style="background:#10b981;"></i>उत्तरित</span>
+        <span><i class="leg-dot" style="background:#ef4444;"></i>अनुत्तरित</span>
+        <span><i class="leg-dot" style="background:#7c3aed;"></i>समीक्षा</span>
+        <span><i class="leg-dot" style="background:#2563eb;"></i>उत्तर+समीक्षा</span>
+        <span><i class="leg-dot" style="background:#0ea5e9;"></i>विकल्प (E)</span>
+        <span><i class="leg-dot" style="background:var(--border);"></i>अदेखा</span>
+      </div>
+      <div id="paletteGrid" class="pal-grid"></div>
+      <button id="exitExamBtn" class="t-btn t-btn-up" type="button" style="width:100%;">🏠 पोर्टल पर लौटें (प्रगति सुरक्षित रहेगी)</button>
+    </aside>
+  </div>
+</div>
+
+<!-- ================= DETAILED RESULT VIEW ================= -->
+<div id="resultView" class="res-shell hidden">
+  <div class="res-hero">
+    <div style="font-size:13px;font-weight:800;color:#fde68a;" id="resMetaTitle">मॉडल डेमो टेस्ट — विस्तृत परीक्षा परिणाम</div>
+    <div class="res-big-score" id="resMainScore">0.00 / 40</div>
+    <div id="resPctAcc" style="font-size:14px;color:#d1fae5;font-weight:700;"></div>
+    <div id="resDisqWarn" class="calc-warn hidden" style="margin-top:10px;text-align:left;"></div>
   </div>
 
-  <div class="controls-bar">
-    <div id="filterPills" class="filter-pills"></div>
-    <input id="searchInput" class="search-input" type="search" placeholder="🔍 टेस्ट, नंबर या टॉपिक खोजें...">
+  <div class="res-sub-grid" id="resStatCards"></div>
+
+  <div class="paper-split" id="resPaperSplit"></div>
+
+  <section class="overview-card" style="margin-bottom:14px;">
+    <h3 style="font-size:15.5px;font-weight:900;margin-bottom:10px;">📊 विषयवार प्रदर्शन विश्लेषण</h3>
+    <div id="resSubjectBreakdown" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </section>
+
+  <div class="syl-actions no-print" style="margin-bottom:16px;">
+    <button id="resPrintBtn" class="t-btn t-btn-live" type="button">🖨️ PDF रिजल्ट डाउनलोड</button>
+    <button id="resShareBtn" class="t-btn t-btn-syl" type="button">📤 WhatsApp पर शेयर करें</button>
+    <button id="resRetakeBtn" class="t-btn t-btn-purple" type="button">🔄 दोबारा टेस्ट दें</button>
+    <button id="resHomeBtn" class="t-btn t-btn-up" type="button">🏠 पोर्टल पर लौटें</button>
   </div>
 
-  <div class="sync-bar">
-    <span id="syncStatus">उपलब्ध टेस्ट जाँचे जा रहे हैं...</span>
-    <button id="refreshBtn" class="refresh-btn" type="button">🔄 नए टेस्ट जाँचें</button>
+  <div class="controls-bar no-print">
+    <div id="revFilterPills" class="filter-pills"></div>
   </div>
+  <div id="revQuestionList"></div>
+</div>
 
-  <div id="testGrid" class="test-grid"></div>
-  <div id="emptyState" class="empty-state hidden">इस खोज या श्रेणी में कोई टेस्ट नहीं मिला।</div>
-</main>
+<!-- ================= MODALS ================= -->
+<!-- START EXAM MODAL -->
+<div id="startExamModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="startExamTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="startExamTitle">🚀 CBT परीक्षा प्रारंभ करें</h3>
+      <button id="closeStartX" class="mini-act-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <p id="startExamDesc" style="font-size:13px;color:var(--muted);margin-bottom:10px;"></p>
+    <div class="calc-field" style="margin-bottom:12px;">
+      <label for="studentNameInput">आपका नाम (रिजल्ट PDF के लिए)</label>
+      <input id="studentNameInput" type="text" placeholder="उदा. डॉ. सुरेन्द्र सुथार" maxlength="60">
+    </div>
+    <div class="syl-actions">
+      <button id="confirmStartExamBtn" class="t-btn t-btn-live" type="button">▶ अभी परीक्षा शुरू करें</button>
+      <button id="closeStartBtn" class="t-btn t-btn-up" type="button" style="flex:0 0 auto;padding:9px 14px;">रद्द करें</button>
+    </div>
+  </div>
+</div>
 
-<footer>
-  RPSC 1st Grade ऑनलाइन अभ्यास पोर्टल • हर दूसरे दिन शाम 6:00 बजे नया टेस्ट अपने-आप लाइव होता है
-</footer>
+<!-- SUBMIT CONFIRMATION MODAL -->
+<div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="subConfTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="subConfTitle">✅ क्या आप टेस्ट सबमिट करना चाहते हैं?</h3>
+      <button id="closeSubConfX" class="mini-act-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <div id="subConfSummary" class="syl-meta-bar" style="flex-direction:column;gap:5px;"></div>
+    <p style="font-size:12.4px;color:var(--muted);margin-bottom:12px;">सबमिट करने के बाद उत्तर बदले नहीं जा सकेंगे और तुरंत विस्तृत परिणाम तैयार हो जाएगा।</p>
+    <div class="syl-actions">
+      <button id="finalSubmitBtn" class="t-btn t-btn-danger" type="button">✅ हाँ, फाइनल सबमिट करें</button>
+      <button id="cancelSubmitBtn" class="t-btn t-btn-up" type="button">वापस परीक्षा में जाएँ</button>
+    </div>
+  </div>
+</div>
 
-<div id="toast" class="toast hidden"></div>
+<!-- RPSC 5-OPTION SCORE CALCULATOR MODAL -->
+<div id="calcModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calcTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="calcTitle">🧮 RPSC 5-विकल्प स्कोर कैलकुलेटर</h3>
+      <button id="closeCalcX" class="mini-act-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="calc-field" style="margin-bottom:10px;">
+      <label for="calcTotalQ">कुल प्रश्न (जैसे 20, 75, 135 या 150)</label>
+      <input id="calcTotalQ" type="number" min="1" max="300" value="135">
+    </div>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label for="calcRight">✅ सही उत्तर (+2 अंक)</label>
+        <input id="calcRight" type="number" min="0" max="300" value="95">
+      </div>
+      <div class="calc-field">
+        <label for="calcWrong">❌ गलत उत्तर (-0.67)</label>
+        <input id="calcWrong" type="number" min="0" max="300" value="15">
+      </div>
+    </div>
+    <div class="calc-row">
+      <div class="calc-field">
+        <label for="calcOptE">🔵 विकल्प (E) अनुत्तरित (0 अंक)</label>
+        <input id="calcOptE" type="number" min="0" max="300" value="20">
+      </div>
+      <div class="calc-field">
+        <label for="calcBlank">⬜ खाली छोड़े (-0.67 / >10% अयोग्य)</label>
+        <input id="calcBlank" type="number" min="0" max="300" value="5">
+      </div>
+    </div>
+    <div id="calcWarn" class="calc-warn hidden"></div>
+    <div class="calc-result">
+      <div class="calc-score" id="calcScoreOut">176.67 / 270</div>
+      <div class="calc-detail" id="calcDetailOut">प्रतिशत: 65.4% • सटीकता: 86.4%</div>
+    </div>
+    <p style="font-size:11.4px;color:var(--muted);margin-bottom:10px;">नोट: अंतिम अंकन व अयोग्यता नियम संबंधित RPSC भर्ती अधिसूचना एवं OMR निर्देशों के अधीन रहते हैं।</p>
+    <button id="closeCalcBtn" class="t-btn t-btn-live" type="button" style="width:100%;">बंद करें</button>
+  </div>
+</div>
+
+<!-- SYLLABUS MODAL -->
+<div id="syllabusModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sylTitle">
+  <div class="modal syl-modal">
+    <div class="modal-head">
+      <div>
+        <span id="sylStatusTag" class="tag tag-up">⏳ आगामी</span>
+        <h3 id="sylTitle" style="margin-top:6px;">संयुक्त मॉक टेस्ट #01</h3>
+      </div>
+      <button id="closeSylX" class="mini-act-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <div id="sylMetaBar" class="syl-meta-bar"></div>
+    <div class="syl-section p1">
+      <div class="syl-sec-title">📘 पेपर-I (सामान्य ज्ञान एवं शैक्षिक प्रबंधन)</div>
+      <ul id="sylP1List" class="syl-list"></ul>
+    </div>
+    <div class="syl-section p2">
+      <div class="syl-sec-title">🌱 पेपर-II (कृषि विज्ञान)</div>
+      <ul id="sylP2List" class="syl-list"></ul>
+    </div>
+    <div class="syl-note">📌 पैटर्न: RPSC 5-विकल्प OMR (E-अनुत्तरित सहित) • 1/3 नेगेटिव मार्किंग।</div>
+    <div class="syl-actions">
+      <button id="sylStartBtn" class="t-btn t-btn-live hidden" type="button">🚀 अभी टेस्ट शुरू करें →</button>
+      <button id="sylShareBtn" class="t-btn t-btn-syl" type="button">📤 सिलेबस कॉपी/शेयर करें</button>
+      <button id="closeSylBtn" class="t-btn t-btn-up" type="button" style="flex:0 0 auto;padding:9px 15px;">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- BACKUP / RESTORE MODAL -->
+<div id="backupModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="backupTitle">💾 प्रगति बैकअप एवं रीस्टोर (Integrity Verified)</h3>
+      <button id="closeBackupX" class="mini-act-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);">मोबाइल बदलने पर पूरा टेस्ट इतिहास और स्कोर वापस पाने के लिए चेकसम-सत्यापित बैकअप कोड कॉपी करें। गलत कोड डालने पर आपका मौजूदा डेटा सुरक्षित रहेगा।</p>
+    <textarea id="backupTextarea" class="backup-box" placeholder="यहाँ बैकअप कोड दिखाई देगा या पुराना कोड पेस्ट करें..."></textarea>
+    <div class="syl-actions">
+      <button id="copyBackupBtn" class="t-btn t-btn-live" type="button">📋 बैकअप कॉपी करें</button>
+      <button id="restoreBackupBtn" class="t-btn t-btn-syl" type="button">♻️ रीस्टोर करें</button>
+      <button id="closeBackupBtn" class="t-btn t-btn-up" type="button" style="flex:0 0 auto;padding:9px 14px;">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
 <script>
 const GITHUB_OWNER = "drsksuthar";
 const GITHUB_REPO = "rpsc-tests";
+const PORTAL_URL = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}/`;
+const HISTORY_KEY = "rpsc_portal_history_v2";
+const ACTIVE_EXAM_KEY = "rpsc_active_cbt_v2";
+const CACHE_KEY = "rpsc_portal_api_cache_v2";
+const THEME_KEY = "rpsc_portal_theme_v1";
+const TEST_FILE_RE = /^(demo|test\d+|rpsc[_-].+|mock[_-].+)\.(html|json)$/i;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
-// पूरे 48-दिवसीय शेड्यूल के सभी 24 टेस्ट + डेमो टेस्ट पहले से दर्ज हैं।
-// आपको बस test01.html, test02.html ... अपलोड करना है — यह पेज अपने-आप उन्हें LIVE कर देगा!
+const DEMO_QUESTIONS = [
+  // 1. इतिहास (1-5)
+  {
+    id: 1, paper: "Paper-I", subject: "इतिहास",
+    q: "कालीबंगा सभ्यता के संदर्भ में निम्नलिखित में से कौन-सा कथन सही है?",
+    opts: [
+      "यह सभ्यता बनास नदी के किनारे स्थित है",
+      "यहाँ विश्व के प्राचीनतम जुते हुए खेत के प्रमाण मिले हैं",
+      "इसकी खोज सर्वप्रथम रत्नचंद्र अग्रवाल ने की थी",
+      "यहाँ से अशोक का भाब्रू शिलालेख प्राप्त हुआ है"
+    ],
+    ans: 1,
+    exp: "कालीबंगा (हनुमानगढ़, घग्गर नदी) से विश्व के प्राचीनतम जुते हुए खेत (दोहरी फसल प्रणाली) व 7 अग्निवेदिकाओं के प्रमाण मिले हैं। इसकी खोज अमलानंद घोष (1952) ने की थी।"
+  },
+  {
+    id: 2, paper: "Paper-I", subject: "इतिहास",
+    q: "हल्दीघाटी का प्रसिद्ध युद्ध (18 जून 1576) महाराणा प्रताप और अकबर के किस सेनापति के मध्य लड़ा गया था?",
+    opts: ["मिर्ज़ा राजा जयसिंह", "राजा मानसिंह प्रथम", "आसफ खाँ द्वितीय", "शाहबाज़ खाँ"],
+    ans: 1,
+    exp: "हल्दीघाटी के युद्ध में मुगल सेना का नेतृत्व आमेर के कुँवर मानसिंह प्रथम ने किया था, जबकि महाराणा प्रताप के हरावल दस्ते का नेतृत्व हकीम खाँ सूरी ने किया था।"
+  },
+  {
+    id: 3, paper: "Paper-I", subject: "इतिहास",
+    q: "राजस्थान में 1857 के स्वतंत्रता संग्राम का विधिवत प्रारंभ 28 मई 1857 को किस सैनिक छावनी से हुआ था?",
+    opts: ["नीमच छावनी", "एरिनपुरा छावनी", "नसीराबाद छावनी", "देवली छावनी"],
+    ans: 2,
+    exp: "राजस्थान में 1857 की क्रांति की शुरुआत 28 मई 1857 को नसीराबाद (अजमेर) छावनी में 15वीं बंगाल नेटिव इन्फैंट्री के सैनिकों द्वारा की गई थी।"
+  },
+  {
+    id: 4, paper: "Paper-I", subject: "इतिहास",
+    q: "1828 ई. में कलकत्ता में 'ब्रह्म समाज' की स्थापना किस समाज सुधारक द्वारा की गई थी?",
+    opts: ["स्वामी दयानंद सरस्वती", "राजा राममोहन राय", "ईश्वरचंद्र विद्यासागर", "स्वामी विवेकानंद"],
+    ans: 1,
+    exp: "राजा राममोहन राय ने 20 अगस्त 1828 को ब्रह्म समाज की स्थापना की थी। उन्हें 'भारतीय पुनर्जागरण का जनक' भी कहा जाता है।"
+  },
+  {
+    id: 5, paper: "Paper-I", subject: "इतिहास",
+    q: "महात्मा गांधी ने सविनय अवज्ञा आंदोलन के अंतर्गत ऐतिहासिक 'दांडी यात्रा' किस तिथि को प्रारंभ की थी?",
+    opts: ["12 मार्च 1930", "6 अप्रैल 1930", "26 जनवरी 1930", "1 अगस्त 1920"],
+    ans: 0,
+    exp: "महात्मा गांधी ने 12 मार्च 1930 को साबरमती आश्रम से 78 अनुयायियों के साथ दांडी मार्च प्रारंभ किया और 6 अप्रैल 1930 को दांडी पहुँचकर नमक कानून तोड़ा।"
+  },
+
+  // 2. हिन्दी व मानसिक योग्यता (6-10)
+  {
+    id: 6, paper: "Paper-I", subject: "हिन्दी व रीजनिंग",
+    q: "'वागीश' शब्द का सही संधि-विच्छेद और संधि का भेद कौन-सा है?",
+    opts: [
+      "वाक् + ईश (व्यंजन संधि)",
+      "वाग + ईश (स्वर संधि)",
+      "वाक: + ईश (विसर्ग संधि)",
+      "वाग् + इश (व्यंजन संधि)"
+    ],
+    ans: 0,
+    exp: "व्यंजन संधि के नियम के अनुसार वर्ग के प्रथम वर्ण (क्) के बाद स्वर (ई) आने पर वह अपने ही वर्ग के तीसरे वर्ण (ग्) में बदल जाता है — वाक् + ईश = वागीश।"
+  },
+  {
+    id: 7, paper: "Paper-I", subject: "हिन्दी व रीजनिंग",
+    q: "निम्नलिखित में से किस शब्द में 'अभि' उपसर्ग का प्रयोग नहीं हुआ है?",
+    opts: ["अभ्यागत", "अभिमान", "अभिनंदन", "अभय"],
+    ans: 3,
+    exp: "'अभय' में 'अ' उपसर्ग और 'भय' मूल शब्द है। जबकि अभ्यागत (अभि + आगत), अभिमान (अभि + मान) और अभिनंदन (अभि + नंदन) में 'अभि' उपसर्ग है।"
+  },
+  {
+    id: 8, paper: "Paper-I", subject: "हिन्दी व रीजनिंग",
+    q: "निम्नलिखित में से वर्तनी की दृष्टि से पूर्णतः शुद्ध शब्द चुनिए:",
+    opts: ["कवियित्री", "कवयित्री", "कवयत्रि", "कविइत्री"],
+    ans: 1,
+    exp: "'कवि' का स्त्रीलिंग शुद्ध रूप 'कवयित्री' होता है। यह RPSC परीक्षाओं में बार-बार पूछा जाने वाला शब्द शुद्धि प्रश्न है।"
+  },
+  {
+    id: 9, paper: "Paper-I", subject: "हिन्दी व रीजनिंग",
+    q: "दी गई संख्या शृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?  3, 8, 15, 24, 35, ?",
+    opts: ["46", "48", "49", "50"],
+    ans: 1,
+    exp: "यहाँ क्रमागत पदों का अंतर विषम संख्याओं (+5, +7, +9, +11) में बढ़ रहा है। अतः अगला अंतर +13 होगा: 35 + 13 = 48 (या n² - 1 पैटर्न: 7² - 1 = 48)।"
+  },
+  {
+    id: 10, paper: "Paper-I", subject: "हिन्दी व रीजनिंग",
+    q: "जिस प्रकार 'बैरोमीटर' का संबंध 'वायुदाब' से है, उसी प्रकार 'हाइग्रोमीटर' का संबंध किससे है?",
+    opts: ["पवन वेग", "सापेक्ष आर्द्रता", "भूकंप की तीव्रता", "विद्युत धारा"],
+    ans: 1,
+    exp: "बैरोमीटर से वायुमंडलीय दाब मापा जाता है और हाइग्रोमीटर से वायुमंडल की सापेक्ष आर्द्रता (Relative Humidity) मापी जाती है।"
+  },
+
+  // 3. भूगोल व राजव्यवस्था (11-15)
+  {
+    id: 11, paper: "Paper-I", subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की अरावली पर्वतमाला की सबसे ऊँची चोटी 'गुरुशिखर' किस ज़िले में स्थित है?",
+    opts: ["उदयपुर", "सिरोही", "राजसमंद", "अजमेर"],
+    ans: 1,
+    exp: "गुरुशिखर (1722 मीटर) सिरोही ज़िले के माउंट आबू क्षेत्र में स्थित है। कर्नल जेम्स टॉड ने इसे 'संतों का शिखर' कहा था।"
+  },
+  {
+    id: 12, paper: "Paper-I", subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की कौन-सी नदी कर्क रेखा (23°30' उत्तरी अक्षांश) को दो बार पार करती है?",
+    opts: ["चंबल", "बनास", "माही", "लूनी"],
+    ans: 2,
+    exp: "माही नदी मध्य प्रदेश के मेहद झील (अमरोरू पहाड़ी) से निकलकर बाँसवाड़ा के खांदू गाँव से राजस्थान में प्रवेश करती है और उल्टे 'U' आकार में बहते हुए कर्क रेखा को दो बार काटती है।"
+  },
+  {
+    id: 13, paper: "Paper-I", subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की अंतर्राष्ट्रीय सीमा (रेडक्लिफ रेखा) की कुल लंबाई कितनी है?",
+    opts: ["1070 किमी", "1600 किमी", "826 किमी", "869 किमी"],
+    ans: 0,
+    exp: "राजस्थान की पाकिस्तान से लगने वाली अंतर्राष्ट्रीय सीमा (रेडक्लिफ रेखा) की कुल लंबाई 1070 किमी है (जबकि 1600 किमी मध्य प्रदेश के साथ अंतर्राज्यीय सीमा है)।"
+  },
+  {
+    id: 14, paper: "Paper-I", subject: "भूगोल व राजव्यवस्था",
+    q: "डॉ. भीमराव अंबेडकर ने भारतीय संविधान के किस अनुच्छेद को 'संविधान की आत्मा और हृदय' कहा था?",
+    opts: ["अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 32", "अनुच्छेद 356"],
+    ans: 2,
+    exp: "अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार) नागरिकों को मूल अधिकारों के उल्लंघन पर सीधे सर्वोच्च न्यायालय जाने व 5 प्रकार की रिटें जारी करवाने का अधिकार देता है।"
+  },
+  {
+    id: 15, paper: "Paper-I", subject: "भूगोल व राजव्यवस्था",
+    q: "73वें संविधान संशोधन अधिनियम (1992) द्वारा भारतीय संविधान में कौन-सी अनुसूची जोड़ी गई थी?",
+    opts: ["नवीं अनुसूची", "दसवीं अनुसूची", "ग्यारहवीं अनुसूची", "बारहवीं अनुसूची"],
+    ans: 2,
+    exp: "73वें संशोधन (24 अप्रैल 1993 से लागू) द्वारा भाग-IX और 11वीं अनुसूची जोड़ी गई, जिसमें पंचायती राज संस्थाओं के लिए 29 कार्य विषय शामिल हैं।"
+  },
+
+  // 4. कृषि, विज्ञान व मनोविज्ञान (16-20)
+  {
+    id: 16, paper: "Paper-II", subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "राष्ट्रीय बीजीय मसाला अनुसंधान केंद्र (NRCSS) राजस्थान के किस स्थान पर स्थित है?",
+    opts: ["सेवर (भरतपुर)", "तबीजी (अजमेर)", "बीछवाल (बीकानेर)", "अविकानगर (टोंक)"],
+    ans: 1,
+    exp: "NRCSS (National Research Centre on Seed Spices) की स्थापना 22 अप्रैल 2000 को तबीजी, अजमेर में की गई थी।"
+  },
+  {
+    id: 17, paper: "Paper-II", subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "गेहूँ की फसल में सिंचाई के लिए सर्वाधिक संवेदनशील क्रांतिक अवस्था (Critical Stage) कौन-सी है?",
+    opts: ["पुष्पन अवस्था", "शीर्ष जड़ बनना (CRI अवस्था)", "कल्ले फूटने की अवस्था", "पकने की अवस्था"],
+    ans: 1,
+    exp: "गेहूँ में बुवाई के 21 दिन बाद आने वाली शीर्ष जड़ निर्माण अवस्था (Crown Root Initiation - CRI) सिंचाई के लिए सर्वाधिक क्रांतिक होती है।"
+  },
+  {
+    id: 18, paper: "Paper-II", subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "सामान्यतः कृषि में प्रयुक्त होने वाले यूरिया उर्वरक में नाइट्रोजन (N) की प्रतिशत मात्रा कितनी होती है?",
+    opts: ["18%", "25%", "46%", "60%"],
+    ans: 2,
+    exp: "यूरिया एक कार्बनिक नाइट्रोजनधारी उर्वरक है जिसमें 46% नाइट्रोजन एमाइड (NH2) रूप में पाई जाती है।"
+  },
+  {
+    id: 19, paper: "Paper-II", subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "जीन पियाजे के संज्ञानात्मक विकास सिद्धांत में 'अमूर्त चिंतन और परिकल्पनात्मक तर्क' किस अवस्था की प्रमुख विशेषता है?",
+    opts: [
+      "संवेदी-गामक अवस्था (0–2 वर्ष)",
+      "पूर्व-संक्रियात्मक अवस्था (2–7 वर्ष)",
+      "मूर्त संक्रियात्मक अवस्था (7–11 वर्ष)",
+      "औपचारिक संक्रियात्मक अवस्था (11 वर्ष से ऊपर)"
+    ],
+    ans: 3,
+    exp: "औपचारिक संक्रियात्मक अवस्था (Formal Operational Stage) में किशोर अमूर्त (Abstract) विचारों को समझने और वैज्ञानिक/परिकल्पनात्मक तर्क करने में सक्षम हो जाता है।"
+  },
+  {
+    id: 20, paper: "Paper-II", subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "राष्ट्रीय शिक्षा नीति (NEP) 2020 के अंतर्गत स्कूली शिक्षा की नई पाठ्यक्रम व शैक्षणिक संरचना क्या निर्धारित की गई है?",
+    opts: ["10 + 2 + 3", "5 + 3 + 3 + 4", "6 + 3 + 3 + 2", "4 + 4 + 4 + 3"],
+    ans: 1,
+    exp: "NEP-2020 ने पुरानी 10+2 संरचना के स्थान पर 5+3+3+4 (फाउंडेशनल 5 वर्ष, प्रिपरेटरी 3 वर्ष, मिडिल 3 वर्ष और सेकेंडरी 4 वर्ष) संरचना लागू की है।"
+  }
+];
+
 const MASTER_TESTS = [
-  { file: "demo.html", title: "मॉडल डेमो टेस्ट (20 प्रश्न)", category: "डेमो टेस्ट", date: "29 दिसंबर 2026", questions: 20, marks: 40, time: "20 मिनट", topics: "इतिहास, हिन्दी-रीजनिंग, राजस्थान भूगोल-राजव्यवस्था एवं कृषि/विज्ञान/मनोविज्ञान (अभ्यास डेमो)", status: "live" },
-  { file: "test01.html", title: "संयुक्त मॉक टेस्ट #01", category: "संयुक्त टेस्ट", date: "29 दिसंबर 2026", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "प्राचीन सभ्यताएँ • संधि-विच्छेद • राजस्थान कृषि व 10 ACZ • मृदा निर्माण, परिच्छेदिका व राजस्थान मृदाएँ", status: "upcoming" },
-  { file: "test02.html", title: "संयुक्त मॉक टेस्ट #02", category: "संयुक्त टेस्ट", date: "31 दिसंबर 2026", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "8वीं–18वीं सदी शासक • उपसर्ग-प्रत्यय • भूपरिष्करण व फसल चक्र • मृदा रसायन (कोलाइड्स, CEC, pH)", status: "upcoming" },
-  { file: "test03.html", title: "संयुक्त मॉक टेस्ट #03", category: "संयुक्त टेस्ट", date: "2 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "1857 का संग्राम • विलोम व समश्रुत शब्द • सिंचाई विधियाँ व जल निकास • 17 आवश्यक पादप पोषक तत्व", status: "upcoming" },
-  { file: "test04.html", title: "संयुक्त मॉक टेस्ट #04", category: "संयुक्त टेस्ट", date: "4 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "किसान-जनजाति आंदोलन व प्रजामंडल • शब्द व वाक्य शुद्धि • खरपतवार विज्ञान • उर्वरक, गणना व जैव उर्वरक", status: "upcoming" },
-  { file: "test05.html", title: "संयुक्त मॉक टेस्ट #05", category: "संयुक्त टेस्ट", date: "6 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राजस्थान एकीकरण व कला-संस्कृति • पारिभाषिक शब्दावली • खाद्यान्न फसलें • समस्याग्रस्त मृदा सुधार व जैविक खेती", status: "upcoming" },
-  { file: "test06.html", title: "संयुक्त मॉक टेस्ट #06", category: "संयुक्त टेस्ट", date: "8 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "सामाजिक-धार्मिक पुनर्जागरण • English Tenses & Articles • दलहनी-तिलहनी फसलें • आनुवंशिकी व मेंडेलियन नियम", status: "upcoming" },
-  { file: "test07.html", title: "संयुक्त मॉक टेस्ट #07", category: "संयुक्त टेस्ट", date: "10 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राष्ट्रवाद का उदय (1858–1919) • Active & Passive Voice • नकदी, रेशेदार व मसाला फसलें • पादप प्रजनन विधियाँ", status: "upcoming" },
-  { file: "test08.html", title: "संयुक्त मॉक टेस्ट #08", category: "संयुक्त टेस्ट", date: "12 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "जन-राष्ट्रवाद (1919–1942) व नेता • Direct-Indirect Speech • शुष्क खेती, GIS/SSNM • संकर ओज व CMS/CGMS", status: "upcoming" },
-  { file: "test09.html", title: "संयुक्त मॉक टेस्ट #09", category: "संयुक्त टेस्ट", date: "14 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "स्वतंत्रता-विभाजन व गुप्त-मुगल कला • Prepositions & Errors • उद्यानिकी आधार व प्रवर्धन • बीज प्रौद्योगिकी", status: "upcoming" },
-  { file: "test10.html", title: "संयुक्त मॉक टेस्ट #10", category: "संयुक्त टेस्ट", date: "16 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "राजस्थान 41 ज़िले/7 संभाग व भौतिक प्रदेश • English Glossary • शुष्क व अर्ध-शुष्क फल • जैव प्रौद्योगिकी व CRISPR", status: "upcoming" },
-  { file: "test11.html", title: "संयुक्त मॉक टेस्ट #11", category: "संयुक्त टेस्ट", date: "18 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "अपवाह तंत्र व जलवायु • शृंखला, सादृश्यता व कोडिंग • उष्ण-उपोष्ण फल • पादप कार्यिकी: जल संबंध", status: "upcoming" },
-  { file: "test12.html", title: "संयुक्त मॉक टेस्ट #12", category: "संयुक्त टेस्ट", date: "20 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "मृदाएँ, वनस्पति व वन्यजीव • रक्त संबंध, दिशा व वेन आरेख • प्रमुख सब्जियाँ • प्रकाश संश्लेषण व श्वसन", status: "upcoming" },
-  { file: "test13.html", title: "संयुक्त मॉक टेस्ट #13", category: "संयुक्त टेस्ट", date: "22 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "कृषि, 20वीं पशुगणना व सिंचाई • न्याय निगमन व पहेलियाँ • पुष्प विज्ञान व औषधीय पौधे • पादप हार्मोन व दीप्तिकालिता", status: "upcoming" },
-  { file: "test14.html", title: "संयुक्त मॉक टेस्ट #14", category: "संयुक्त टेस्ट", date: "24 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "खनिज, ऊर्जा व उद्योग • माध्य, माध्यिका व बहुलक • फल-सब्जी परिरक्षण व PHT • कीट आकारिकी व लाभदायक कीट", status: "upcoming" },
-  { file: "test15.html", title: "संयुक्त मॉक टेस्ट #15", category: "संयुक्त टेस्ट", date: "26 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "जनगणना 2011, परिवहन व पर्यटन • संख्या पद्धति व घातांक • संरक्षित खेती (पॉलीहाउस) • फसलों व भंडारण के कीट", status: "upcoming" },
-  { file: "test16.html", title: "संयुक्त मॉक टेस्ट #16", category: "संयुक्त टेस्ट", date: "28 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "संविधान, मूल अधिकार व DPSP • बहुपद व रैखिक समीकरण • ऊतक संवर्धन व क्रायो • एकीकृत कीट प्रबंधन (IPM)", status: "upcoming" },
-  { file: "test17.html", title: "संयुक्त मॉक टेस्ट #17", category: "संयुक्त टेस्ट", date: "30 जनवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "संघीय कार्यपालिका व संसद • क्षेत्रमिति (घन, बेलन, शंकु, गोला) • गाय-भैंस नस्लें व आवास • पादप रोग सिद्धांत व वर्ग", status: "upcoming" },
-  { file: "test18.html", title: "संयुक्त मॉक टेस्ट #18", category: "संयुक्त टेस्ट", date: "1 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "सर्वोच्च न्यायालय व आयोग • दैनिक रसायन विज्ञान • भेड़, बकरी, ऊँट व मुर्गीपालन • खरीफ, रबी व उद्यानिकी रोग", status: "upcoming" },
-  { file: "test19.html", title: "संयुक्त मॉक टेस्ट #19", category: "संयुक्त टेस्ट", date: "3 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "पंचायती राज (73वाँ) व 74वाँ संशोधन • भौतिक विज्ञान • पशु पोषण, राशन व साइलेज • IDM व मशरूम उत्पादन", status: "upcoming" },
-  { file: "test20.html", title: "संयुक्त मॉक टेस्ट #20", category: "संयुक्त टेस्ट", date: "5 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "शिक्षा मनोविज्ञान: विकास व अधिगम • जीव विज्ञान • पशु प्रजनन, AI व MOET • कृषि प्रसार शिक्षा व कार्यक्रम", status: "upcoming" },
-  { file: "test21.html", title: "संयुक्त मॉक टेस्ट #21", category: "संयुक्त टेस्ट", date: "7 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "किशोरावस्था, मानसिक स्वास्थ्य व EI • भारतीय ज्ञान प्रणाली (IKS) • दुग्ध विज्ञान व परीक्षण • PRA, SWOT व PERT", status: "upcoming" },
-  { file: "test22.html", title: "संयुक्त मॉक टेस्ट #22", category: "संयुक्त टेस्ट", date: "9 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "शैक्षिक प्रबंधन, POSDCORB व TQM • राजस्थान समसामयिकी 2026 • प्रमुख पशु रोग व टीकाकरण • कृषि उत्पादन अर्थशास्त्र", status: "upcoming" },
-  { file: "test23.html", title: "संयुक्त मॉक टेस्ट #23", category: "संयुक्त टेस्ट", date: "11 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "RSCERT, BSER, DIET व नवाचार • राष्ट्रीय समसामयिकी 2026 • 20वीं पशुगणना व योजनाएँ • कृषि विपणन (e-NAM) व वित्त", status: "upcoming" },
-  { file: "test24.html", title: "संयुक्त मॉक टेस्ट #24", category: "संयुक्त टेस्ट", date: "13 फरवरी 2027", questions: 135, marks: 270, time: "2 घं 15 मि", topics: "NEP-2020 एवं RTE-2009 • अंतर्राष्ट्रीय समसामयिकी 2026 • कृषि शिक्षाशास्त्र व ICT • कृषि सांख्यिकी (CRD/RBD/LSD)", status: "upcoming" }
+  {
+    "file": "demo.html",
+    "builtInCBT": true,
+    "durationMin": 20,
+    "iso": "2026-12-29T09:00:00+05:30",
+    "title": "मॉडल डेमो टेस्ट (20 प्रश्न)",
+    "category": "डेमो टेस्ट",
+    "prepDate": "अभ्यास हेतु",
+    "date": "29 दिसंबर 2026",
+    "questions": 20,
+    "marks": 40,
+    "time": "20 मिनट",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "भूगोल",
+      "राजव्यवस्था",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास, हिन्दी, मानसिक योग्यता एवं राजस्थान भूगोल-राजव्यवस्था (15 मॉडल प्रश्न)",
+        "पेपर-I RPSC 5-विकल्प OMR पैटर्न अभ्यास"
+      ],
+      "p2": [
+        "कृषि (सस्य विज्ञान, मृदा विज्ञान), सामान्य विज्ञान व मनोविज्ञान (5 मॉडल प्रश्न)",
+        "वास्तविक CBT परीक्षा इंटरफेस व विस्तृत विश्लेषण सहित"
+      ]
+    },
+    "status": "live"
+  },
+  {
+    "file": "test01.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2026-12-29T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #01",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "28 दिसंबर 2026",
+    "date": "29 दिसंबर 2026",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: प्राचीन सभ्यताएँ (कालीबंगा, आहड़, गणेश्वर, बैराठ)",
+        "हिन्दी: संधि एवं संधि-विच्छेद (स्वर, व्यंजन, विसर्ग)"
+      ],
+      "p2": [
+        "सस्य विज्ञान: राजस्थान कृषि परिचय, 10 ACZ व अनुसंधान संस्थान",
+        "मृदा विज्ञान: मृदा निर्माण, परिच्छेदिका, भौतिक गुण व राजस्थान मृदाएँ"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test02.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2026-12-31T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #02",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "30 दिसंबर 2026",
+    "date": "31 दिसंबर 2026",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: 8वीं–18वीं सदी शासक (प्रतिहार, चौहान, सल्तनत-मुगल संबंध)",
+        "हिन्दी: उपसर्ग एवं प्रत्यय"
+      ],
+      "p2": [
+        "सस्य विज्ञान: भूपरिष्करण, संरक्षण कृषि, बीज विज्ञान व फसल चक्र",
+        "मृदा विज्ञान: मृदा रसायन (कोलाइड्स, क्ले, CEC, pH व बफर क्षमता)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test03.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-02T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #03",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "1 जनवरी 2027",
+    "date": "2 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: 1857 का स्वतंत्रता संग्राम (भारत एवं राजस्थान विशेष)",
+        "हिन्दी: विलोम शब्द एवं समश्रुत भिन्नार्थक शब्द"
+      ],
+      "p2": [
+        "सस्य विज्ञान: सिंचाई विधियाँ, जल प्रबंधन, क्रांतिक अवस्थाएँ व जल निकास",
+        "मृदा विज्ञान: 17 आवश्यक पादप पोषक तत्व, गतिशीलता, कमी व SHC"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test04.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-04T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #04",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "3 जनवरी 2027",
+    "date": "4 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: राजस्थान के किसान, जनजाति आंदोलन एवं प्रजामंडल",
+        "हिन्दी: शब्द शुद्धि एवं वाक्य शुद्धि"
+      ],
+      "p2": [
+        "सस्य विज्ञान: खरपतवार विज्ञान (वर्गीकरण व एकीकृत नियंत्रण)",
+        "मृदा विज्ञान: रासायनिक उर्वरक, गणना, जैविक खादें एवं जैव उर्वरक"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test05.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-06T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #05",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "5 जनवरी 2027",
+    "date": "6 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "हिन्दी",
+      "सस्य विज्ञान",
+      "मृदा विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: राजस्थान एकीकरण एवं कला-संस्कृति (दुर्ग, चित्रकला, संत, नृत्य)",
+        "हिन्दी: अंग्रेज़ी पारिभाषिक शब्दों के समानार्थक हिन्दी शब्द"
+      ],
+      "p2": [
+        "सस्य विज्ञान: खाद्यान्न फसलें (गेहूँ, जौ, बाजरा, मक्का, ज्वार, धान)",
+        "मृदा विज्ञान: समस्याग्रस्त मृदा सुधार (जिप्सम/SAR/RSC) व जैविक खेती"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test06.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-08T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #06",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "7 जनवरी 2027",
+    "date": "8 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "English",
+      "सस्य विज्ञान",
+      "आनुवंशिकी/प्रजनन/बायोटेक"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: 19वीं–20वीं सदी सामाजिक-धार्मिक पुनर्जागरण",
+        "English: Tenses, Sequence of Tenses & Articles/Determiners"
+      ],
+      "p2": [
+        "सस्य विज्ञान: दलहनी व तिलहनी फसलें (चना, मूँग, सरसों, मूँगफली, सोयाबीन)",
+        "आनुवंशिकी: कोशिका विभाजन, मेंडेलियन नियम, जीन अन्योन्यक्रिया व सहलग्नता"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test07.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-10T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #07",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "9 जनवरी 2027",
+    "date": "10 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "English",
+      "सस्य विज्ञान",
+      "आनुवंशिकी/प्रजनन/बायोटेक"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: भारतीय राष्ट्रवाद का उदय (1858–1919) व क्रांतिकारी आंदोलन",
+        "English: Voice — Active and Passive"
+      ],
+      "p2": [
+        "सस्य विज्ञान: नकदी, रेशेदार, चारा व बीजीय मसाले (कपास, गन्ना, ग्वार, जीरा)",
+        "पादप प्रजनन: स्व व पर-परागित प्रजनन विधियाँ (शुद्ध वंशक्रम, पुंज, बैकक्रॉस)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test08.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-12T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #08",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "11 जनवरी 2027",
+    "date": "12 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "English",
+      "सस्य विज्ञान",
+      "आनुवंशिकी/प्रजनन/बायोटेक"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: जन-राष्ट्रवाद (1919–1942) एवं प्रमुख राष्ट्रीय नेता",
+        "English: Narration — Direct and Indirect Speech"
+      ],
+      "p2": [
+        "सस्य विज्ञान: शुष्क खेती, वॉटरशेड, Remote Sensing/GIS/SSNM व कृषि वानिकी",
+        "पादप प्रजनन: संकर ओज, नर बंध्यता (CMS/CGMS), बहुगुणिता व उत्परिवर्तन"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test09.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-14T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #09",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "13 जनवरी 2027",
+    "date": "14 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "इतिहास",
+      "English",
+      "उद्यानिकी",
+      "आनुवंशिकी/प्रजनन/बायोटेक"
+    ],
+    "syllabus": {
+      "p1": [
+        "इतिहास: स्वतंत्रता-विभाजन एवं गुप्त-मुगल कला, साहित्य व स्थापत्य",
+        "English: Prepositions & Correction of Common Errors"
+      ],
+      "p2": [
+        "उद्यानिकी: उद्यानिकी आधार, रोपण विधियाँ, प्रवर्धन व PGRs",
+        "बीज प्रौद्योगिकी: बीज वर्ग, टैग, बीज अधिनियम 1966, PPV&FR व पृथक्करण"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test10.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-16T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #10",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "15 जनवरी 2027",
+    "date": "16 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "English",
+      "उद्यानिकी",
+      "आनुवंशिकी/प्रजनन/बायोटेक"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): स्थिति, विस्तार, अद्यतन 41 ज़िले/7 संभाग व भौतिक प्रदेश",
+        "English: Official Glossary, Synonyms, Antonyms & Confusables"
+      ],
+      "p2": [
+        "उद्यानिकी: शुष्क व अर्ध-शुष्क फल (बेर, खजूर, अनार, आँवला, किन्नो)",
+        "जैव प्रौद्योगिकी: PCR, मार्कर (SSR/SNP), Bt/DMH-11, CRISPR व बायोइनफॉरमैटिक्स"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test11.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-18T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #11",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "17 जनवरी 2027",
+    "date": "18 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "पादप कार्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): अपवाह तंत्र (नदियाँ, झीलें) व जलवायु (कोपेन/थॉर्नथ्वेट)",
+        "मानसिक योग्यता: शृंखला, सादृश्यता एवं कूटलेखन-कूटवाचन"
+      ],
+      "p2": [
+        "उद्यानिकी: उष्ण एवं उपोष्ण फल फसलें (आम, अमरूद, पपीता, केला, अंगूर)",
+        "पादप कार्यिकी: जल संबंध (जल विभव, वाष्पोत्सर्जन, रंध्र) व खनिज अवशोषण"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test12.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-20T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #12",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "19 जनवरी 2027",
+    "date": "20 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "पादप कार्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): मृदाएँ, प्राकृतिक वनस्पति, वन्यजीव व बाघ अभयारण्य",
+        "मानसिक योग्यता: रक्त संबंध, दिशा-ज्ञान एवं वेन आरेख"
+      ],
+      "p2": [
+        "उद्यानिकी: प्रमुख सब्जियाँ (टमाटर, बैंगन, मिर्च, प्याज, लहसुन, भिंडी, कोल)",
+        "पादप कार्यिकी: प्रकाश संश्लेषण (C3/C4/CAM) एवं श्वसन (ग्लाइकोलाइसिस/क्रेब्स)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test13.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-22T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #13",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "21 जनवरी 2027",
+    "date": "22 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "पादप कार्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): कृषि, पशुधन (20वीं पशुगणना) व सिंचाई परियोजनाएँ",
+        "मानसिक योग्यता: न्याय निगमन (Syllogism), पहेलियाँ व क्रम व्यवस्था"
+      ],
+      "p2": [
+        "उद्यानिकी: पुष्प विज्ञान, लैंडस्केपिंग (उद्यान शैलियाँ) व औषधीय पौधे",
+        "पादप कार्यिकी: पादप हार्मोन (Auxin, GA, CK, ABA, Ethylene), दीप्तिकालिता"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test14.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-24T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #14",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "23 जनवरी 2027",
+    "date": "24 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): खनिज संसाधन, ऊर्जा संसाधन एवं प्रमुख उद्योग",
+        "गणित/सांख्यिकी: माध्य, माध्यिका, बहुलक, आयतचित्र एवं तोरण"
+      ],
+      "p2": [
+        "उद्यानिकी: फल-सब्जी परिरक्षण (जैम, जेली, स्क्वैश) व PHT (CA/MAP)",
+        "कीट विज्ञान: कीट आकारिकी, कायांतरण, मुखांग व लाभदायक कीट (मधुमक्खी/रेशम)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test15.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-26T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #15",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "25 जनवरी 2027",
+    "date": "26 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "भूगोल",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "भूगोल (राज.): जनगणना 2011, परिवहन एवं राजस्थान पर्यटन",
+        "गणित: संख्या पद्धति, दशमलव प्रसार, घातांक एवं HCF-LCM"
+      ],
+      "p2": [
+        "उद्यानिकी: संरक्षित खेती (पॉलीहाउस, शेडनेट, हाइड्रोपोनिक्स, फर्टिगेशन)",
+        "कीट विज्ञान: राजस्थान की फसलों व भंडारण के प्रमुख कीट एवं प्रबंधन"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test16.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-28T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #16",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "27 जनवरी 2027",
+    "date": "28 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "राजव्यवस्था",
+      "गणित/रीजनिंग",
+      "उद्यानिकी",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "राजव्यवस्था: 1935 अधिनियम, संविधान निर्माण, मूल अधिकार, DPSP व कर्तव्य",
+        "गणित: बहुपद (Polynomials) एवं दो चरों वाले रैखिक समीकरण"
+      ],
+      "p2": [
+        "उद्यानिकी: पादप ऊतक संवर्धन (Micropropagation), कृत्रिम बीज व क्रायो",
+        "कीट विज्ञान: एकीकृत कीट प्रबंधन (IPM — ETL/EIL, जैविक व अधिनियम 1968)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test17.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-01-30T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #17",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "29 जनवरी 2027",
+    "date": "30 जनवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "राजव्यवस्था",
+      "गणित/रीजनिंग",
+      "पशुपालन",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "राजव्यवस्था: संघीय कार्यपालिका (राष्ट्रपति, PM, मंत्रिपरिषद) व संसद",
+        "गणित: क्षेत्रमिति (घन, घनाभ, बेलन, शंकु, गोला एवं अर्धगोला)"
+      ],
+      "p2": [
+        "पशुपालन: गाय एवं भैंस की प्रमुख नस्लें एवं पशु आवास प्रबंधन",
+        "पादप रोग विज्ञान: रोग सिद्धांत, रोगजनक वर्ग (कवक/जीवाणु/विषाणु/सूत्रकृमि)"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test18.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-01T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #18",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "31 जनवरी 2027",
+    "date": "1 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "राजव्यवस्था",
+      "सामान्य विज्ञान",
+      "पशुपालन",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "राजव्यवस्था: सर्वोच्च न्यायालय एवं संवैधानिक/सांविधिक आयोग",
+        "सामान्य विज्ञान: दैनिक रसायन (परमाणु, अभिक्रियाएँ, कार्बन, अम्ल-क्षार)"
+      ],
+      "p2": [
+        "पशुपालन: भेड़, बकरी, ऊँट एवं मुर्गीपालन (नस्लें व ब्रायलर/लेयर प्रबंधन)",
+        "पादप रोग विज्ञान: खरीफ, रबी, फल एवं सब्जियों के प्रमुख रोग"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test19.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-03T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #19",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "2 फरवरी 2027",
+    "date": "3 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "राजव्यवस्था",
+      "सामान्य विज्ञान",
+      "पशुपालन",
+      "कीट व रोग विज्ञान"
+    ],
+    "syllabus": {
+      "p1": [
+        "राजव्यवस्था: पंचायती राज (73वाँ) एवं नगरीय निकाय (74वाँ संशोधन)",
+        "सामान्य विज्ञान: भौतिकी (गति के नियम, ऊर्जा, विद्युत एवं प्रकाश/लेंस)"
+      ],
+      "p2": [
+        "पशुपालन: पशु पोषण, राशन गणना, साइलेज-हे निर्माण व चारा संरक्षण",
+        "पादप रोग विज्ञान: IDM (कवकनाशी, जैव-नियंत्रण, DIP 1914) व मशरूम उत्पादन"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test20.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-05T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #20",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "4 फरवरी 2027",
+    "date": "5 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "सामान्य विज्ञान",
+      "पशुपालन",
+      "प्रसार/अर्थशास्त्र/सांख्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "शिक्षा मनोविज्ञान: विकास के सिद्धांत, अधिगम एवं स्थानांतरण",
+        "सामान्य विज्ञान: जीव विज्ञान (कोशिका, ऊतक, मानव तंत्र, आनुवंशिकी, पर्यावरण)"
+      ],
+      "p2": [
+        "पशुपालन: पशु प्रजनन, AI, MOET, सेक्स्ड सीमेन एवं दुग्ध दोहन विधियाँ",
+        "कृषि प्रसार: प्रसार सिद्धांत, CDP/KVK/T&V/ATMA, शिक्षण विधियाँ व Rogers"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test21.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-07T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #21",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "6 फरवरी 2027",
+    "date": "7 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "सामान्य विज्ञान",
+      "पशुपालन",
+      "प्रसार/अर्थशास्त्र/सांख्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "शिक्षा मनोविज्ञान: किशोरावस्था, मानसिक स्वास्थ्य, समायोजन व संवेगात्मक बुद्धि",
+        "सामान्य विज्ञान: भारतीय ज्ञान प्रणाली (IKS — आयुर्वेद, धातुकर्म, खड़ीन)"
+      ],
+      "p2": [
+        "पशुपालन: दुग्ध संघटन, गुणवत्ता परीक्षण (MBRT/COB/गरबर) व दुग्ध उत्पाद",
+        "कृषि प्रसार: PRA तकनीकें, SWOT, कार्यक्रम नियोजन, PERT व लॉगफ्रेम"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test22.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-09T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #22",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "8 फरवरी 2027",
+    "date": "9 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "मनोविज्ञान/प्रबंधन",
+      "समसामयिकी",
+      "पशुपालन",
+      "प्रसार/अर्थशास्त्र/सांख्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "शैक्षिक प्रबंधन: अवधारणा, POSDCORB, TQM, पर्यवेक्षण व नेतृत्व",
+        "समसामयिकी 2026: राजस्थान बजट 2026-27, नीतियाँ, योजनाएँ व खेल"
+      ],
+      "p2": [
+        "पशुपालन: प्रमुख पशु रोग (FMD, एंथ्रेक्स, गलघोंटू, थनैला, रानीखेत) व टीकाकरण",
+        "कृषि अर्थशास्त्र: उत्पादन फलन, लागत, माँग लोच, बाजार व फार्म बजटिंग"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test23.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-11T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #23",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "10 फरवरी 2027",
+    "date": "11 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "मनोविज्ञान/प्रबंधन",
+      "समसामयिकी",
+      "पशुपालन",
+      "प्रसार/अर्थशास्त्र/सांख्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "शैक्षिक प्रबंधन: RSCERT, BSER, IASE, DIET, RSTB, RSOS व नवाचार",
+        "समसामयिकी 2026: राष्ट्रीय बजट, योजनाएँ, ISRO, पर्यावरण व पुरस्कार"
+      ],
+      "p2": [
+        "पशुपालन: 20वीं पशुगणना एवं राजस्थान/भारत की पशुपालन योजनाएँ (NLM/NDDB)",
+        "कृषि अर्थशास्त्र: विपणन (e-NAM/MSP/WTO), वित्त (NABARD/KCC) व NPV/IRR"
+      ]
+    },
+    "status": "upcoming"
+  },
+  {
+    "file": "test24.html",
+    "builtInCBT": false,
+    "durationMin": 135,
+    "iso": "2027-02-13T18:00:00+05:30",
+    "title": "संयुक्त मॉक टेस्ट #24",
+    "category": "संयुक्त टेस्ट",
+    "prepDate": "12 फरवरी 2027",
+    "date": "13 फरवरी 2027",
+    "questions": 135,
+    "marks": 270,
+    "time": "2 घं 15 मि",
+    "subjects": [
+      "मनोविज्ञान/प्रबंधन",
+      "समसामयिकी",
+      "प्रसार/अर्थशास्त्र/सांख्यिकी"
+    ],
+    "syllabus": {
+      "p1": [
+        "शैक्षिक प्रबंधन: राष्ट्रीय शिक्षा नीति (NEP-2020) एवं RTE अधिनियम 2009",
+        "समसामयिकी 2026: अंतर्राष्ट्रीय सम्मेलन, सूचकांक, नोबेल व खेल 2026"
+      ],
+      "p2": [
+        "कृषि शिक्षाशास्त्र (Part-IV): संप्रेषण, शिक्षण प्रतिमान, TLM व ICT/SWAYAM",
+        "कृषि सांख्यिकी: CRD, RBD, LSD, Split-Plot, सहसंबंध, प्रतिगमन व t/F/χ²"
+      ]
+    },
+    "status": "upcoming"
+  }
 ];
 
 let allTests = MASTER_TESTS.map(t => Object.assign({}, t));
+let historyList = []; // Array of verified attempt summaries
 let activeFilter = "लाइव टेस्ट";
+let activeSubject = "ALL";
 let searchQuery = "";
+let cdInterval = null;
+let autoSyncInterval = null;
+let examTimerInterval = null;
+let nextScheduledTest = null;
+let activeSyllabusTest = null;
+let pendingStartTest = null;
+
+// Active CBT state
+let examState = null;
+let activeResultObj = null;
+let revFilter = "सभी";
 
 function $(id) { return document.getElementById(id); }
 
+function escapeHtml(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function fnv1aChecksum(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, "0");
+}
+
+function loadStorage() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) historyList = parsed;
+    }
+  } catch (e) { historyList = []; }
+}
+
+function saveStorage() {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(historyList)); } catch (e) {}
+}
+
+function getLatestAttemptFor(file) {
+  for (let i = historyList.length - 1; i >= 0; i--) {
+    if (historyList[i].file === file) return historyList[i];
+  }
+  return null;
+}
+
+function initTheme() {
+  let theme = "light";
+  try { theme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
+  document.documentElement.setAttribute("data-theme", theme);
+  $("themeToggleBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+let toastTimer = null;
 function showToast(msg) {
   const t = $("toast");
   t.textContent = msg;
   t.classList.remove("hidden");
-  setTimeout(() => t.classList.add("hidden"), 2800);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add("hidden"), 2900);
+}
+
+function shareOrCopy(title, text, url, copyMsg) {
+  if (navigator.share) {
+    navigator.share({ title, text, url }).catch(() => copyText(text, copyMsg));
+  } else {
+    copyText(text, copyMsg);
+  }
+}
+
+function copyText(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(successMsg); }
+  catch (e) { showToast("कॉपी नहीं हो सका।"); }
+  document.body.removeChild(ta);
 }
 
 function isLiveHost() {
@@ -371,37 +1817,197 @@ function isLiveHost() {
   return h.includes("github.io") || h.includes("netlify.app") || h.includes("pages.dev");
 }
 
-function formatExtraTitle(filename) {
-  return filename
-    .replace(/\.html$/i, "")
-    .replace(/[_-]+/g, " ")
-    .replace(/\b\w/g, c => c.toUpperCase());
+function showView(viewId) {
+  ["portalView", "examView", "resultView"].forEach(id => $(id).classList.toggle("hidden", id !== viewId));
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-async function autoDetectUploadedTests() {
-  $("syncStatus").textContent = "🔄 नए अपलोड किए गए टेस्ट जाँचे जा रहे हैं...";
-  const foundFiles = new Set();
+function closeAllModals() {
+  ["startExamModal", "submitConfirmModal", "calcModal", "syllabusModal", "backupModal"].forEach(id => $(id).classList.add("hidden"));
+}
 
-  // 1. GitHub Public API से रिपॉजिटरी की सभी .html फ़ाइलें स्वचालित खोजें (अतिरिक्त नए टेस्ट भी अपने-आप जुड़ेंगे!)
+/* ================= ANALYTICS & PROGRESS ================= */
+function updateStatsAndProgress() {
+  const liveCount = allTests.filter(t => t.status === "live").length;
+  const completedFiles = new Set(historyList.map(h => h.file));
+  const schedDone = allTests.filter(t => t.category === "संयुक्त टेस्ट" && completedFiles.has(t.file)).length;
+  const pct = Math.round((schedDone / 24) * 100);
+
+  const pcts = historyList.filter(h => h.maxMarks > 0).map(h => (h.score / h.maxMarks) * 100);
+  const avgTxt = pcts.length ? (pcts.reduce((a, b) => a + b, 0) / pcts.length).toFixed(1) + "%" : "—";
+  const bestTxt = pcts.length ? Math.max(...pcts).toFixed(1) + "%" : "—";
+
+  $("statLive").textContent = liveCount;
+  $("statDone").textContent = completedFiles.size;
+  $("statAvg").textContent = avgTxt;
+  $("statBest").textContent = bestTxt;
+  $("progressLabel").textContent = `🎯 आपकी 48-दिवसीय तैयारी प्रगति: ${schedDone} / 24 संयुक्त टेस्ट पूर्ण`;
+  $("progressPct").textContent = pct + "%";
+  $("progressFill").style.width = pct + "%";
+
+  // Trend & weak subjects from real attempts only
+  const trendEl = $("trendText");
+  const weakWrap = $("weakWrap");
+  weakWrap.innerHTML = "";
+  if (historyList.length === 0) {
+    trendEl.textContent = "📊 पहले CBT टेस्ट के बाद आपका स्कोर ट्रेंड और कमजोर विषय यहाँ अपने-आप दिखेंगे।";
+  } else {
+    const last = historyList[historyList.length - 1];
+    const lastPct = ((last.score / last.maxMarks) * 100).toFixed(1);
+    if (historyList.length >= 2) {
+      const prev = historyList[historyList.length - 2];
+      const prevPct = ((prev.score / prev.maxMarks) * 100).toFixed(1);
+      const diff = (Number(lastPct) - Number(prevPct)).toFixed(1);
+      trendEl.innerHTML = `📈 ताज़ा स्कोर: <b>${lastPct}%</b> <span class="trend-pill">${diff >= 0 ? "+" : ""}${diff}% पिछले टेस्ट से</span>`;
+    } else {
+      trendEl.innerHTML = `📈 ताज़ा सत्यापित स्कोर: <b>${last.score.toFixed(2)} / ${last.maxMarks} (${lastPct}%)</b>`;
+    }
+
+    // Aggregate subject accuracy
+    const subjAgg = {};
+    historyList.forEach(h => {
+      if (!h.subjectStats) return;
+      Object.entries(h.subjectStats).forEach(([s, st]) => {
+        if (!subjAgg[s]) subjAgg[s] = { r: 0, t: 0 };
+        subjAgg[s].r += st.right;
+        subjAgg[s].t += st.total;
+      });
+    });
+    const weakList = Object.entries(subjAgg)
+      .filter(([, st]) => st.t > 0 && (st.r / st.t) < 0.6)
+      .map(([s, st]) => `${s} (${Math.round((st.r / st.t) * 100)}%)`);
+    if (weakList.length > 0) {
+      const span = document.createElement("span");
+      span.className = "weak-pill";
+      span.textContent = "⚠️ सुधार आवश्यक: " + weakList.slice(0, 2).join(", ");
+      weakWrap.appendChild(span);
+    }
+  }
+}
+
+function checkUnfinishedAttempt() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_EXAM_KEY);
+    if (!raw) { $("resumeBanner").classList.add("hidden"); return; }
+    const saved = JSON.parse(raw);
+    if (!saved || saved.submitted || !saved.endTime) { $("resumeBanner").classList.add("hidden"); return; }
+    const remSec = Math.max(0, Math.floor((saved.endTime - Date.now()) / 1000));
+    const answeredCount = Object.keys(saved.answers || {}).length;
+    $("resumeDetail").textContent = `${saved.title} • ${answeredCount}/${saved.questions.length} उत्तर सुरक्षित • शेष समय: ${formatMMSS(remSec)}`;
+    $("resumeBanner").classList.remove("hidden");
+  } catch (e) {
+    $("resumeBanner").classList.add("hidden");
+  }
+}
+
+/* ================= COUNTDOWN & GITHUB AUTO-SYNC ================= */
+function startCountdown() {
+  if (cdInterval) clearInterval(cdInterval);
+  function tick() {
+    const now = Date.now();
+    const nextT = allTests.find(t => t.iso && t.status !== "live" && new Date(t.iso).getTime() > now)
+               || allTests.find(t => t.iso && new Date(t.iso).getTime() > now);
+    nextScheduledTest = nextT || allTests.find(t => t.category === "संयुक्त टेस्ट") || allTests[0];
+    if (!nextT) {
+      $("cdNextName").textContent = "सभी 24 टेस्ट लाइव हैं! 🎉";
+      $("cdD").textContent = "00"; $("cdH").textContent = "00"; $("cdM").textContent = "00"; $("cdS").textContent = "00";
+      return;
+    }
+    $("cdNextName").textContent = `${nextT.title} (${nextT.date})`;
+    const diff = Math.max(0, new Date(nextT.iso).getTime() - now);
+    $("cdD").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+    $("cdH").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+    $("cdM").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+    $("cdS").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+  }
+  tick();
+  cdInterval = setInterval(tick, 1000);
+}
+
+function applyDetectedFiles(foundFiles) {
+  const now = Date.now();
+  const knownFiles = new Set(allTests.map(t => t.file.toLowerCase()));
+  allTests.forEach(t => {
+    if (foundFiles.has(t.file)) {
+      const schedTime = t.iso ? new Date(t.iso).getTime() : 0;
+      if (schedTime <= now || t.file === "demo.html") t.status = "live";
+    }
+  });
+  foundFiles.forEach(fname => {
+    if (!knownFiles.has(fname.toLowerCase()) && TEST_FILE_RE.test(fname)) {
+      allTests.unshift({
+        file: fname,
+        builtInCBT: fname.toLowerCase().endsWith(".json"),
+        durationMin: 135,
+        title: "नया ऑनलाइन टेस्ट: " + fname.replace(/\.(html|json)$/i, "").replace(/[_-]+/g, " "),
+        category: "अतिरिक्त टेस्ट",
+        prepDate: "उपलब्ध",
+        date: "नया अपलोड",
+        questions: "ऑनलाइन",
+        marks: "RPSC पैटर्न",
+        time: "स्व-निर्धारित",
+        subjects: [],
+        syllabus: { p1: ["हाल ही में अपलोड किया गया मॉक टेस्ट।"], p2: ["सीधे खोलकर अभ्यास शुरू करें।"] },
+        status: "live"
+      });
+    }
+  });
+  updateStatsAndProgress();
+  startCountdown();
+  renderFilters();
+  renderTests();
+}
+
+async function autoDetectUploadedTests(forceRefresh) {
+  const bar = $("syncBar");
+  bar.classList.remove("err");
+  $("syncStatus").textContent = "🔄 नए अपलोड किए गए टेस्ट जाँचे जा रहे हैं...";
+  if (forceRefresh) $("skeletonGrid").classList.remove("hidden");
+
+  const foundFiles = new Set();
+  if (!forceRefresh) {
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (cached && (Date.now() - cached.ts) < CACHE_TTL_MS && Array.isArray(cached.files)) {
+        cached.files.forEach(f => foundFiles.add(f));
+        applyDetectedFiles(foundFiles);
+        const liveCount = allTests.filter(t => t.status === "live").length;
+        $("syncStatus").textContent = `✅ ऑटो-सिंक सक्रिय: ${liveCount} लाइव टेस्ट उपलब्ध (5-मिनट कैश)`;
+        $("skeletonGrid").classList.add("hidden");
+        return;
+      }
+    } catch (e) {}
+  }
+
+  let apiOk = false;
+  let rateLimited = false;
+  let networkErr = false;
   try {
     const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/`;
     const res = await fetch(apiUrl, { headers: { "Accept": "application/vnd.github.v3+json" } });
-    if (res.ok) {
+    if (res.status === 403 || res.status === 429) {
+      rateLimited = true;
+    } else if (res.ok) {
       const items = await res.json();
       if (Array.isArray(items)) {
+        apiOk = true;
         items.forEach(item => {
-          if (item.type === "file" && /\.html$/i.test(item.name) && item.name.toLowerCase() !== "index.html") {
+          if (item.type === "file" && TEST_FILE_RE.test(item.name) && item.name.toLowerCase() !== "index.html") {
             foundFiles.add(item.name);
           }
         });
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), files: Array.from(foundFiles) }));
+        } catch (e) {}
       }
+    } else {
+      networkErr = true;
     }
   } catch (e) {
-    // Offline/preview fallback handled below
+    networkErr = true;
   }
 
-  // 2. यदि GitHub Pages पर हैं और API रेट-लिमिट हो, तो सीधे same-origin HEAD से भी जाँचें
-  if (foundFiles.size === 0 && isLiveHost()) {
+  if (!apiOk && isLiveHost()) {
     await Promise.all(allTests.map(async (t) => {
       try {
         const r = await fetch("./" + t.file, { method: "HEAD", cache: "no-store" });
@@ -410,41 +2016,25 @@ async function autoDetectUploadedTests() {
     }));
   }
 
-  // स्थिति अपडेट करें
-  const knownFiles = new Set(allTests.map(t => t.file.toLowerCase()));
-  allTests.forEach(t => {
-    if (foundFiles.has(t.file)) {
-      t.status = "live";
-    }
-  });
-
-  // यदि यूज़र ने भविष्य में कोई अतिरिक्त .html फ़ाइल (जैसे test25.html या revision01.html) अपलोड की हो, तो उसका कार्ड भी अपने-आप बनाएँ!
-  foundFiles.forEach(fname => {
-    if (!knownFiles.has(fname.toLowerCase())) {
-      allTests.unshift({
-        file: fname,
-        title: "नया ऑनलाइन टेस्ट: " + formatExtraTitle(fname),
-        category: "अतिरिक्त टेस्ट",
-        date: "नया अपलोड",
-        questions: "ऑनलाइन",
-        marks: "RPSC पैटर्न",
-        time: "स्व-निर्धारित",
-        topics: "हाल ही में जोड़ा गया नया मॉक टेस्ट — सीधे खोलकर अभ्यास करें।",
-        status: "live"
-      });
-    }
-  });
-
+  $("skeletonGrid").classList.add("hidden");
+  applyDetectedFiles(foundFiles);
   const liveCount = allTests.filter(t => t.status === "live").length;
-  $("statLive").textContent = liveCount;
-  $("statTotal").textContent = allTests.length;
-  $("syncStatus").textContent = `✅ ऑटो-सिंक पूर्ण: ${liveCount} लाइव टेस्ट उपलब्ध (नया टेस्ट अपलोड होते ही अपने-आप जुड़ जाता है)`;
-  renderFilters();
-  renderTests();
+  if (apiOk) {
+    $("syncStatus").textContent = `✅ ऑटो-सिंक पूर्ण: ${liveCount} लाइव टेस्ट उपलब्ध (हर 5 मिनट में स्वतः जाँच)`;
+  } else if (rateLimited) {
+    bar.classList.add("err");
+    $("syncStatus").textContent = `⚠️ GitHub API Rate Limit — कृपया कुछ मिनट बाद पुनः प्रयास करें (${liveCount} स्थानीय लाइव टेस्ट उपलब्ध)।`;
+  } else if (networkErr && isLiveHost()) {
+    bar.classList.add("err");
+    $("syncStatus").textContent = `⚠️ नेटवर्क/API त्रुटि — स्थानीय जाँच से ${liveCount} लाइव टेस्ट दिखाए जा रहे हैं।`;
+  } else {
+    $("syncStatus").textContent = `ℹ️ प्रीव्यू मोड: मॉडल डेमो टेस्ट (20 प्रश्न) सीधे CBT इंजन में उपलब्ध है।`;
+  }
 }
 
+/* ================= PORTAL RENDERING ================= */
 function renderFilters() {
-  const filters = ["लाइव टेस्ट", "सभी (24+)", "आगामी"];
+  const filters = ["लाइव टेस्ट", "सभी (24+)", "आगामी", "पूर्ण टेस्ट"];
   const wrap = $("filterPills");
   wrap.innerHTML = "";
   filters.forEach(f => {
@@ -461,41 +2051,38 @@ function renderFilters() {
   });
 }
 
-function openTestFile(test) {
-  if (test.status !== "live") {
-    showToast(`${test.title} — ${test.date} को अपलोड होते ही अपने-आप चालू हो जाएगा!`);
-    return;
-  }
-  if (isLiveHost() || window.location.protocol === "file:") {
-    window.location.href = "./" + test.file;
-  } else {
-    showToast(`GitHub Pages पर यह बटन सीधे "${test.file}" खोलेगा।`);
-  }
-}
-
 function renderTests() {
   const grid = $("testGrid");
   grid.innerHTML = "";
   const q = searchQuery.trim().toLowerCase();
+  const completedFiles = new Set(historyList.map(h => h.file));
 
-  // लाइव टेस्ट हमेशा ऊपर दिखें
   const sorted = allTests.slice().sort((a, b) => {
     if (a.status === b.status) return 0;
     return a.status === "live" ? -1 : 1;
   });
 
   const list = sorted.filter(t => {
+    const isDone = completedFiles.has(t.file);
     const matchF =
       activeFilter === "सभी (24+)" ||
       (activeFilter === "लाइव टेस्ट" && t.status === "live") ||
-      (activeFilter === "आगामी" && t.status !== "live");
+      (activeFilter === "आगामी" && t.status !== "live") ||
+      (activeFilter === "पूर्ण टेस्ट" && isDone);
+    const matchSubj =
+      activeSubject === "ALL" ||
+      (Array.isArray(t.subjects) && t.subjects.includes(activeSubject));
+    const sylText = [
+      ...(t.syllabus && t.syllabus.p1 ? t.syllabus.p1 : []),
+      ...(t.syllabus && t.syllabus.p2 ? t.syllabus.p2 : [])
+    ].join(" ").toLowerCase();
     const matchQ =
       !q ||
       t.title.toLowerCase().includes(q) ||
-      t.topics.toLowerCase().includes(q) ||
+      sylText.includes(q) ||
       t.date.toLowerCase().includes(q) ||
       t.file.toLowerCase().includes(q);
-    return matchF && matchQ;
+    return matchF && matchSubj && matchQ;
   });
 
   if (list.length === 0) {
@@ -504,54 +2091,680 @@ function renderTests() {
   }
   $("emptyState").classList.add("hidden");
 
+  const frag = document.createDocumentFragment();
   list.forEach(t => {
     const isLive = t.status === "live";
+    const latest = getLatestAttemptFor(t.file);
+    const isDone = !!latest;
+    const p1Text = (t.syllabus && t.syllabus.p1) ? t.syllabus.p1.join(" • ") : "";
+    const p2Text = (t.syllabus && t.syllabus.p2) ? t.syllabus.p2.join(" • ") : "";
+
     const card = document.createElement("article");
-    card.className = "t-card " + (isLive ? "live" : "upcoming");
+    card.className = "t-card " + (isDone ? "done" : (isLive ? "live" : "upcoming"));
     card.innerHTML = `
       <div>
         <div class="t-top">
-          <span class="tag tag-cat">${t.category}</span>
-          <span class="tag ${isLive ? "tag-live" : "tag-up"}">${isLive ? "● लाइव है" : "⏳ आगामी"}</span>
+          <span class="tag tag-cat">${escapeHtml(t.category)}</span>
+          <span class="tag ${isDone ? "tag-done" : (isLive ? "tag-live" : "tag-up")}">
+            ${isDone ? "✓ सत्यापित पूर्ण" : (isLive ? "● लाइव है" : "⏳ आगामी")}
+          </span>
         </div>
-        <h2 class="t-title">${t.title}</h2>
-        <p class="t-topics">${t.topics}</p>
+        <h2 class="t-title">${escapeHtml(t.title)}</h2>
+        <div class="paper-box">
+          <div class="paper-row p1"><b>📘 पेपर-I:</b> ${escapeHtml(p1Text)}</div>
+          <div class="paper-row p2"><b>🌱 पेपर-II:</b> ${escapeHtml(p2Text)}</div>
+        </div>
+        ${latest ? `<div class="score-badge">🏆 सत्यापित स्कोर: ${latest.score.toFixed(2)} / ${latest.maxMarks} (${((latest.score / latest.maxMarks) * 100).toFixed(1)}%)</div>` : ""}
       </div>
       <div>
         <div class="t-meta">
-          <span>📅 ${t.date}</span>
-          <span>📝 ${t.questions} प्रश्न</span>
-          <span>⏱ ${t.time}</span>
+          <span>📅 ${escapeHtml(t.date)}</span>
+          <span>📝 ${escapeHtml(t.questions)} प्रश्न</span>
+          <span>⏱ ${escapeHtml(t.time)}</span>
         </div>
-        <button type="button" class="t-btn ${isLive ? "t-btn-live" : "t-btn-up"}">
-          ${isLive ? "🚀 टेस्ट शुरू करें →" : "⏰ अपलोड होते ही लाइव होगा"}
-        </button>
+        <div class="card-actions">
+          <button type="button" class="t-btn ${isLive ? "t-btn-live" : "t-btn-syl"} open-btn">
+            ${isLive ? (isDone ? "🔄 दोबारा CBT टेस्ट दें" : "🚀 CBT टेस्ट शुरू करें →") : "📖 सिलेबस देखें"}
+          </button>
+          ${isLive ? `<button type="button" class="mini-act-btn syl-btn" title="सिलेबस देखें">📖</button>` : ""}
+          <button type="button" class="mini-act-btn share-btn" title="${isLive ? "टेस्ट शेयर करें" : "सिलेबस शेयर करें"}">📤</button>
+        </div>
       </div>
     `;
-    card.querySelector(".t-btn").addEventListener("click", () => openTestFile(t));
-    grid.appendChild(card);
+    card.querySelector(".open-btn").addEventListener("click", () => handleOpenTest(t));
+    const sylBtn = card.querySelector(".syl-btn");
+    if (sylBtn) sylBtn.addEventListener("click", () => openSyllabusModal(t));
+    card.querySelector(".share-btn").addEventListener("click", () => {
+      if (isLive) {
+        const msg = `📝 ${t.title} (${t.questions} प्रश्न)\n👉 ऑनलाइन CBT टेस्ट दें: ${PORTAL_URL}`;
+        shareOrCopy(t.title, msg, PORTAL_URL, "टेस्ट लिंक कॉपी हो गया! WhatsApp में पेस्ट करें।");
+      } else {
+        shareTestSyllabus(t);
+      }
+    });
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+}
+
+/* ================= CBT EXAM ENGINE ================= */
+function handleOpenTest(test) {
+  if (test.status !== "live") {
+    openSyllabusModal(test);
+    return;
+  }
+  if (test.builtInCBT || test.file === "demo.html") {
+    pendingStartTest = test;
+    $("startExamTitle").textContent = `🚀 ${test.title}`;
+    $("startExamDesc").textContent = `कुल प्रश्न: ${test.questions} • अवधि: ${test.time} • RPSC 5-विकल्प OMR पैटर्न (सही +2, गलत -0.67, विकल्प E = 0)।`;
+    $("startExamModal").classList.remove("hidden");
+    $("studentNameInput").focus();
+    return;
+  }
+  if (isLiveHost() || window.location.protocol === "file:") {
+    window.location.href = "./" + encodeURIComponent(test.file);
+  } else {
+    showToast(`GitHub Pages पर यह बटन सीधे "${test.file}" खोलेगा।`);
+  }
+}
+
+function formatMMSS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+
+function saveActiveExam() {
+  if (!examState) return;
+  try { localStorage.setItem(ACTIVE_EXAM_KEY, JSON.stringify(examState)); } catch (e) {}
+}
+
+function startNewCBT(test, studentName) {
+  const questions = DEMO_QUESTIONS.map(q => Object.assign({}, q));
+  const durationSec = (test.durationMin || 20) * 60;
+  examState = {
+    file: test.file,
+    title: test.title,
+    studentName: studentName || "अभ्यर्थी",
+    questions,
+    answers: {},
+    marked: {},
+    visited: { 0: true },
+    currentIdx: 0,
+    startedAt: Date.now(),
+    endTime: Date.now() + durationSec * 1000,
+    submitted: false
+  };
+  saveActiveExam();
+  enterExamView();
+}
+
+function resumeSavedCBT() {
+  try {
+    const raw = localStorage.getItem(ACTIVE_EXAM_KEY);
+    if (!raw) return;
+    const saved = JSON.parse(raw);
+    if (!saved || !Array.isArray(saved.questions) || saved.questions.length === 0) {
+      showToast("⚠️ सुरक्षित टेस्ट डेटा खराब है, नया टेस्ट शुरू करें।");
+      localStorage.removeItem(ACTIVE_EXAM_KEY);
+      checkUnfinishedAttempt();
+      return;
+    }
+    examState = saved;
+    enterExamView();
+  } catch (e) {
+    showToast("⚠️ टेस्ट रिकवर नहीं हो सका।");
+  }
+}
+
+function enterExamView() {
+  closeAllModals();
+  showView("examView");
+  $("examTitle").textContent = examState.title;
+  $("examSubInfo").textContent = `अभ्यर्थी: ${examState.studentName} • ऑटो-सेव सक्रिय (Refresh सुरक्षित)`;
+  renderCBTQuestion();
+  startExamTimer();
+}
+
+function startExamTimer() {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  function tick() {
+    if (!examState || examState.submitted) {
+      clearInterval(examTimerInterval);
+      return;
+    }
+    const rem = Math.max(0, Math.floor((examState.endTime - Date.now()) / 1000));
+    const el = $("examTimer");
+    el.textContent = "⏱ " + formatMMSS(rem);
+    el.classList.toggle("low", rem <= 120);
+    if (rem <= 0) {
+      clearInterval(examTimerInterval);
+      showToast("⏰ समय समाप्त! आपका टेस्ट स्वतः सबमिट हो रहा है...");
+      submitCBTExam(true);
+    }
+  }
+  tick();
+  examTimerInterval = setInterval(tick, 1000);
+}
+
+function renderCBTQuestion() {
+  if (!examState) return;
+  const idx = examState.currentIdx;
+  const q = examState.questions[idx];
+  examState.visited[idx] = true;
+  saveActiveExam();
+
+  $("qNumBadge").textContent = `प्रश्न ${idx + 1} / ${examState.questions.length}`;
+  $("qPaperTag").textContent = q.paper || "Paper-I";
+  $("qSubjTag").textContent = q.subject || "सामान्य";
+  $("qText").textContent = q.q;
+
+  const optsWrap = $("optsList");
+  optsWrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const chosen = examState.answers[q.id];
+
+  q.opts.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-btn" + (chosen === i ? " selected" : "");
+    btn.disabled = examState.submitted;
+    btn.innerHTML = `<span class="opt-ltr">${letters[i]}</span><span>${escapeHtml(optText)}</span>`;
+    btn.addEventListener("click", () => {
+      if (examState.submitted) return;
+      examState.answers[q.id] = i;
+      saveActiveExam();
+      renderCBTQuestion();
+    });
+    optsWrap.appendChild(btn);
+  });
+
+  // RPSC 5th Option (E)
+  const btnE = document.createElement("button");
+  btnE.type = "button";
+  btnE.className = "opt-btn opt-e" + (chosen === 4 ? " selected" : "");
+  btnE.disabled = examState.submitted;
+  btnE.innerHTML = `<span class="opt-ltr">E</span><span>अनुत्तरित प्रश्न (Question Not Attempted — 0 अंक, कोई नेगेटिव नहीं)</span>`;
+  btnE.addEventListener("click", () => {
+    if (examState.submitted) return;
+    examState.answers[q.id] = 4;
+    saveActiveExam();
+    renderCBTQuestion();
+  });
+  optsWrap.appendChild(btnE);
+
+  $("prevQBtn").disabled = idx === 0;
+  $("nextQBtn").textContent = idx === examState.questions.length - 1 ? "अंतिम प्रश्न (सबमिट करें)" : "अगला प्रश्न →";
+  $("markRevBtn").textContent = examState.marked[q.id] ? "🚩 समीक्षा हटाएँ" : "🚩 समीक्षा हेतु";
+
+  renderPalette();
+}
+
+function renderPalette() {
+  const grid = $("paletteGrid");
+  grid.innerHTML = "";
+  examState.questions.forEach((q, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const ans = examState.answers[q.id];
+    const isMarked = !!examState.marked[q.id];
+    const isVisited = !!examState.visited[idx];
+
+    let stCls = "";
+    if (ans !== undefined && isMarked) stCls = "st-ansmark";
+    else if (ans === 4) stCls = "st-opte";
+    else if (ans !== undefined) stCls = "st-ans";
+    else if (isMarked) stCls = "st-mark";
+    else if (isVisited) stCls = "st-unans";
+
+    btn.className = `pal-btn ${stCls} ${idx === examState.currentIdx ? "cur" : ""}`;
+    btn.textContent = idx + 1;
+    btn.addEventListener("click", () => {
+      examState.currentIdx = idx;
+      renderCBTQuestion();
+    });
+    grid.appendChild(btn);
   });
 }
 
+function openSubmitConfirmation() {
+  if (!examState || examState.submitted) return;
+  let ansCount = 0, optECount = 0, blankCount = 0, markCount = 0;
+  examState.questions.forEach(q => {
+    const v = examState.answers[q.id];
+    if (v >= 0 && v <= 3) ansCount++;
+    else if (v === 4) optECount++;
+    else blankCount++;
+    if (examState.marked[q.id]) markCount++;
+  });
+  $("subConfSummary").innerHTML =
+    `<span>✅ उत्तरित (A–D): <b>${ansCount}</b></span>` +
+    `<span>🔵 विकल्प (E): <b>${optECount}</b></span>` +
+    `<span>⬜ खाली छोड़े (बिना E): <b>${blankCount}</b></span>` +
+    `<span>🚩 समीक्षा हेतु चिह्नित: <b>${markCount}</b></span>`;
+  $("submitConfirmModal").classList.remove("hidden");
+  $("finalSubmitBtn").focus();
+}
+
+function submitCBTExam(isAuto) {
+  if (!examState || examState.submitted) return;
+  examState.submitted = true;
+  if (examTimerInterval) clearInterval(examTimerInterval);
+
+  let right = 0, wrong = 0, optE = 0, blank = 0;
+  const paperStats = {
+    "Paper-I": { right: 0, wrong: 0, optE: 0, blank: 0, total: 0, score: 0, max: 0 },
+    "Paper-II": { right: 0, wrong: 0, optE: 0, blank: 0, total: 0, score: 0, max: 0 }
+  };
+  const subjectStats = {};
+
+  examState.questions.forEach(q => {
+    const v = examState.answers[q.id];
+    const pKey = q.paper === "Paper-II" ? "Paper-II" : "Paper-I";
+    const sKey = q.subject || "सामान्य";
+    if (!subjectStats[sKey]) subjectStats[sKey] = { right: 0, wrong: 0, optE: 0, blank: 0, total: 0 };
+
+    paperStats[pKey].total++;
+    paperStats[pKey].max += 2;
+    subjectStats[sKey].total++;
+
+    if (v === q.ans) {
+      right++; paperStats[pKey].right++; paperStats[pKey].score += 2; subjectStats[sKey].right++;
+    } else if (v >= 0 && v <= 3) {
+      wrong++; paperStats[pKey].wrong++; paperStats[pKey].score -= (2 / 3); subjectStats[sKey].wrong++;
+    } else if (v === 4) {
+      optE++; paperStats[pKey].optE++; subjectStats[sKey].optE++;
+    } else {
+      blank++; paperStats[pKey].blank++; paperStats[pKey].score -= (2 / 3); subjectStats[sKey].blank++;
+    }
+  });
+
+  const totalQ = examState.questions.length;
+  const maxMarks = totalQ * 2;
+  const negMarks = (wrong + blank) * (2 / 3);
+  const finalScore = (right * 2) - negMarks;
+  const pct = (finalScore / maxMarks) * 100;
+  const acc = (right + wrong) > 0 ? (right / (right + wrong)) * 100 : 0;
+  const disqualified = blank > totalQ * 0.10;
+
+  activeResultObj = {
+    file: examState.file,
+    title: examState.title,
+    studentName: examState.studentName,
+    ts: Date.now(),
+    isAuto: !!isAuto,
+    totalQ, maxMarks, right, wrong, optE, blank,
+    negMarks, score: finalScore, pct, acc, disqualified,
+    paperStats, subjectStats,
+    questions: examState.questions,
+    answers: Object.assign({}, examState.answers)
+  };
+
+  // Save verified attempt summary to persistent history (without bloating localStorage)
+  historyList.push({
+    file: examState.file,
+    title: examState.title,
+    studentName: examState.studentName,
+    ts: activeResultObj.ts,
+    score: finalScore,
+    maxMarks,
+    right, wrong, optE, blank,
+    subjectStats
+  });
+  saveStorage();
+  try { localStorage.removeItem(ACTIVE_EXAM_KEY); } catch (e) {}
+
+  closeAllModals();
+  renderResultView();
+  showView("resultView");
+}
+
+/* ================= RESULT RENDERING ================= */
+function renderResultView() {
+  const r = activeResultObj;
+  if (!r) return;
+  $("resMetaTitle").textContent = `${r.title} • अभ्यर्थी: ${r.studentName}`;
+  $("resMainScore").textContent = `${r.score.toFixed(2)} / ${r.maxMarks}`;
+  $("resPctAcc").textContent = `प्रतिशत: ${r.pct.toFixed(1)}% • सटीकता: ${r.acc.toFixed(1)}% • नेगेटिव कटौती: -${r.negMarks.toFixed(2)}`;
+
+  const dw = $("resDisqWarn");
+  if (r.disqualified) {
+    dw.textContent = `🚫 RPSC अयोग्यता चेतावनी: आपने ${r.blank} प्रश्न (${((r.blank / r.totalQ) * 100).toFixed(1)}%) बिना विकल्प (E) के खाली छोड़े हैं (>10%)। वास्तविक परीक्षा में विकल्प (E) अवश्य भरें।`;
+    dw.classList.remove("hidden");
+  } else {
+    dw.classList.add("hidden");
+  }
+
+  $("resStatCards").innerHTML = `
+    <div class="stat-mini"><div class="stat-val" style="color:var(--primary);">${r.right}</div><div class="stat-lbl">✅ सही (+${r.right * 2})</div></div>
+    <div class="stat-mini"><div class="stat-val" style="color:var(--danger);">${r.wrong}</div><div class="stat-lbl">❌ गलत (-${(r.wrong * 2 / 3).toFixed(2)})</div></div>
+    <div class="stat-mini"><div class="stat-val" style="color:var(--blue);">${r.optE}</div><div class="stat-lbl">🔵 विकल्प E (0)</div></div>
+    <div class="stat-mini"><div class="stat-val" style="color:var(--muted);">${r.blank}</div><div class="stat-lbl">⬜ खाली (-${(r.blank * 2 / 3).toFixed(2)})</div></div>
+  `;
+
+  const p1 = r.paperStats["Paper-I"];
+  const p2 = r.paperStats["Paper-II"];
+  $("resPaperSplit").innerHTML = `
+    <div class="overview-card" style="margin-bottom:0;border-left:4px solid var(--blue);">
+      <div style="font-size:12.5px;font-weight:900;color:var(--blue);">📘 पेपर-I (सामान्य ज्ञान व प्रबंधन)</div>
+      <div style="font-size:21px;font-weight:900;margin:4px 0;">${p1.score.toFixed(2)} / ${p1.max}</div>
+      <div style="font-size:12px;color:var(--muted);">सही: ${p1.right} • गलत: ${p1.wrong} • E: ${p1.optE} • खाली: ${p1.blank}</div>
+    </div>
+    <div class="overview-card" style="margin-bottom:0;border-left:4px solid var(--primary);">
+      <div style="font-size:12.5px;font-weight:900;color:var(--primary);">🌱 पेपर-II (कृषि व संबंधित विषय)</div>
+      <div style="font-size:21px;font-weight:900;margin:4px 0;">${p2.score.toFixed(2)} / ${p2.max}</div>
+      <div style="font-size:12px;color:var(--muted);">सही: ${p2.right} • गलत: ${p2.wrong} • E: ${p2.optE} • खाली: ${p2.blank}</div>
+    </div>
+  `;
+
+  const subWrap = $("resSubjectBreakdown");
+  subWrap.innerHTML = "";
+  Object.entries(r.subjectStats).forEach(([subj, st]) => {
+    const spct = st.total > 0 ? Math.round((st.right / st.total) * 100) : 0;
+    const row = document.createElement("div");
+    row.innerHTML = `
+      <div style="display:flex;justify-content:space-between;font-size:12.8px;font-weight:800;margin-bottom:3px;">
+        <span>${escapeHtml(subj)}</span>
+        <span>${st.right}/${st.total} सही (${spct}%)</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${spct}%;"></div></div>
+    `;
+    subWrap.appendChild(row);
+  });
+
+  revFilter = "सभी";
+  renderReviewFilters();
+  renderReviewQuestions();
+}
+
+function renderReviewFilters() {
+  const wrap = $("revFilterPills");
+  wrap.innerHTML = "";
+  ["सभी", "केवल गलत ❌", "सही ✅", "अनुत्तरित / E 🔵"].forEach(f => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "f-btn" + (revFilter === f ? " active" : "");
+    btn.textContent = f;
+    btn.addEventListener("click", () => {
+      revFilter = f;
+      renderReviewFilters();
+      renderReviewQuestions();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderReviewQuestions() {
+  const r = activeResultObj;
+  const wrap = $("revQuestionList");
+  wrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  r.questions.forEach((q, idx) => {
+    const v = r.answers[q.id];
+    const isRight = v === q.ans;
+    const isWrong = v >= 0 && v <= 3 && v !== q.ans;
+    const isSkip = v === 4 || v === undefined;
+
+    if (revFilter === "केवल गलत ❌" && !isWrong) return;
+    if (revFilter === "सही ✅" && !isRight) return;
+    if (revFilter === "अनुत्तरित / E 🔵" && !isSkip) return;
+
+    let cls = "skip", badge = "🔵 विकल्प (E) अनुत्तरित (0)";
+    if (isRight) { cls = "ok"; badge = "✅ सही उत्तर (+2)"; }
+    else if (isWrong) { cls = "bad"; badge = `❌ गलत (-0.67) — आपका उत्तर: (${letters[v]})`; }
+    else if (v === undefined) { cls = "bad"; badge = "⬜ खाली छोड़ा (-0.67)"; }
+
+    const card = document.createElement("div");
+    card.className = "rev-card " + cls;
+    card.innerHTML = `
+      <div class="t-top" style="margin-bottom:6px;">
+        <span class="tag tag-cat">प्रश्न ${idx + 1} • ${escapeHtml(q.paper)} • ${escapeHtml(q.subject)}</span>
+        <span style="font-size:12px;font-weight:900;">${badge}</span>
+      </div>
+      <div style="font-size:14.5px;font-weight:800;margin-bottom:6px;">${escapeHtml(q.q)}</div>
+      <div style="font-size:13px;color:var(--primary);font-weight:800;">सही उत्तर: (${letters[q.ans]}) ${escapeHtml(q.opts[q.ans])}</div>
+      <div class="rev-exp"><b>व्याख्या:</b> ${escapeHtml(q.exp || "")}</div>
+    `;
+    wrap.appendChild(card);
+  });
+}
+
+/* ================= SYLLABUS & CALCULATOR ================= */
+function openSyllabusModal(test) {
+  activeSyllabusTest = test;
+  const isLive = test.status === "live";
+  const tag = $("sylStatusTag");
+  tag.className = "tag " + (isLive ? "tag-live" : "tag-up");
+  tag.textContent = isLive ? "● लाइव है" : "⏳ आगामी टेस्ट सिलेबस";
+  $("sylTitle").textContent = test.title;
+  $("sylMetaBar").innerHTML =
+    `<span>📚 तैयारी दिवस: ${escapeHtml(test.prepDate || "—")}</span>` +
+    `<span>📅 टेस्ट तिथि: ${escapeHtml(test.date)}</span>` +
+    `<span>📝 ${escapeHtml(test.questions)} प्रश्न (${escapeHtml(test.marks)} अंक)</span>`;
+
+  const p1List = $("sylP1List");
+  const p2List = $("sylP2List");
+  p1List.innerHTML = "";
+  p2List.innerHTML = "";
+  ((test.syllabus && test.syllabus.p1) || []).forEach(item => {
+    const li = document.createElement("li"); li.textContent = item; p1List.appendChild(li);
+  });
+  ((test.syllabus && test.syllabus.p2) || []).forEach(item => {
+    const li = document.createElement("li"); li.textContent = item; p2List.appendChild(li);
+  });
+
+  $("sylStartBtn").classList.toggle("hidden", !isLive);
+  $("syllabusModal").classList.remove("hidden");
+  $("closeSylX").focus();
+}
+
+function shareTestSyllabus(test) {
+  const p1 = ((test.syllabus && test.syllabus.p1) || []).map(x => "• " + x).join("\n");
+  const p2 = ((test.syllabus && test.syllabus.p2) || []).map(x => "• " + x).join("\n");
+  const msg =
+    `📖 *${test.title} — सिलेबस प्लान*\n📅 टेस्ट तिथि: ${test.date} (शाम 6:00 बजे)\n\n` +
+    `📘 *पेपर-I:*\n${p1}\n\n🌱 *पेपर-II:*\n${p2}\n\n🌐 पोर्टल: ${PORTAL_URL}`;
+  shareOrCopy(test.title + " सिलेबस", msg, PORTAL_URL, "सिलेबस कॉपी हो गया! WhatsApp ग्रुप में पेस्ट करें।");
+}
+
+function updateCalc() {
+  const totalQ = Math.max(1, Math.floor(Number($("calcTotalQ").value) || 1));
+  const right = Math.max(0, Math.floor(Number($("calcRight").value) || 0));
+  const wrong = Math.max(0, Math.floor(Number($("calcWrong").value) || 0));
+  const optE = Math.max(0, Math.floor(Number($("calcOptE").value) || 0));
+  const blank = Math.max(0, Math.floor(Number($("calcBlank").value) || 0));
+  const sum = right + wrong + optE + blank;
+
+  const warn = $("calcWarn");
+  const warnings = [];
+  if (sum > totalQ) {
+    warnings.push(`⚠️ अमान्य इनपुट: दर्ज प्रश्न (${sum}) कुल प्रश्नों (${totalQ}) से अधिक हैं।`);
+  }
+  if (blank > totalQ * 0.10) {
+    warnings.push(`🚫 RPSC नियम चेतावनी: ${blank} खाली प्रश्न (${((blank / totalQ) * 100).toFixed(1)}%) — 10% से अधिक खाली छोड़ने पर अयोग्यता लागू।`);
+  }
+  warn.textContent = warnings.join(" ");
+  warn.classList.toggle("hidden", warnings.length === 0);
+
+  if (sum > totalQ) {
+    $("calcScoreOut").textContent = "अमान्य इनपुट";
+    $("calcDetailOut").textContent = "कृपया सही, गलत, E और खाली प्रश्नों का योग कुल प्रश्नों के बराबर या कम रखें।";
+    return;
+  }
+
+  const maxMarks = totalQ * 2;
+  const neg = (wrong + blank) * (2 / 3);
+  const score = (right * 2) - neg;
+  const pct = ((score / maxMarks) * 100).toFixed(1);
+  const acc = (right + wrong) > 0 ? ((right / (right + wrong)) * 100).toFixed(1) : "0.0";
+  $("calcScoreOut").textContent = `${score.toFixed(2)} / ${maxMarks}`;
+  $("calcDetailOut").textContent = `प्रतिशत: ${pct}% • सटीकता: ${acc}% • नेगेटिव: -${neg.toFixed(2)} • (E): ${optE}`;
+}
+
+/* ================= EVENT LISTENERS ================= */
 $("guideToggleBtn").addEventListener("click", () => {
-  const box = $("guideBox");
-  const isHidden = box.classList.toggle("hidden");
+  const isHidden = $("guideBox").classList.toggle("hidden");
   $("guideArrow").textContent = isHidden ? "▼" : "▲";
 });
+$("subjectSelect").addEventListener("change", e => { activeSubject = e.target.value; renderTests(); });
+$("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderTests(); });
+$("refreshBtn").addEventListener("click", () => { autoDetectUploadedTests(true); showToast("रिपॉजिटरी से ताज़ा जाँच की गई!"); });
+$("themeToggleBtn").addEventListener("click", () => {
+  const next = (document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  $("themeToggleBtn").textContent = next === "dark" ? "☀️" : "🌙";
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+});
+$("sharePortalBtn").addEventListener("click", () => {
+  const msg = `📚 RPSC 1st Grade ऑनलाइन CBT परीक्षा पोर्टल (@akshiclasses • @Agroroom)\n👉 सभी लाइव टेस्ट व 24-टेस्ट सिलेबस:\n${PORTAL_URL}`;
+  shareOrCopy("RPSC 1st Grade CBT पोर्टल", msg, PORTAL_URL, "पोर्टल लिंक कॉपी हो गया! WhatsApp में पेस्ट करें।");
+});
 
-$("searchInput").addEventListener("input", (e) => {
-  searchQuery = e.target.value;
+// Resume Banner
+$("resumeNowBtn").addEventListener("click", resumeSavedCBT);
+$("discardResumeBtn").addEventListener("click", () => {
+  try { localStorage.removeItem(ACTIVE_EXAM_KEY); } catch (e) {}
+  checkUnfinishedAttempt();
+  showToast("अधूरा टेस्ट हटा दिया गया।");
+});
+
+// Start Exam Modal
+$("confirmStartExamBtn").addEventListener("click", () => {
+  if (!pendingStartTest) return;
+  const name = $("studentNameInput").value.trim() || "अभ्यर्थी";
+  startNewCBT(pendingStartTest, name);
+});
+$("closeStartX").addEventListener("click", closeAllModals);
+$("closeStartBtn").addEventListener("click", closeAllModals);
+
+// CBT Controls
+$("prevQBtn").addEventListener("click", () => {
+  if (examState && examState.currentIdx > 0) { examState.currentIdx--; renderCBTQuestion(); }
+});
+$("nextQBtn").addEventListener("click", () => {
+  if (!examState) return;
+  if (examState.currentIdx < examState.questions.length - 1) {
+    examState.currentIdx++;
+    renderCBTQuestion();
+  } else {
+    openSubmitConfirmation();
+  }
+});
+$("clearAnsBtn").addEventListener("click", () => {
+  if (!examState || examState.submitted) return;
+  const q = examState.questions[examState.currentIdx];
+  delete examState.answers[q.id];
+  saveActiveExam();
+  renderCBTQuestion();
+});
+$("markRevBtn").addEventListener("click", () => {
+  if (!examState || examState.submitted) return;
+  const q = examState.questions[examState.currentIdx];
+  if (examState.marked[q.id]) delete examState.marked[q.id];
+  else examState.marked[q.id] = true;
+  saveActiveExam();
+  renderCBTQuestion();
+});
+$("examSubmitOpenBtn").addEventListener("click", openSubmitConfirmation);
+$("exitExamBtn").addEventListener("click", () => {
+  if (examTimerInterval) clearInterval(examTimerInterval);
+  saveActiveExam();
+  showView("portalView");
+  checkUnfinishedAttempt();
+});
+$("finalSubmitBtn").addEventListener("click", () => submitCBTExam(false));
+$("cancelSubmitBtn").addEventListener("click", closeAllModals);
+$("closeSubConfX").addEventListener("click", closeAllModals);
+
+// Result Controls
+$("resPrintBtn").addEventListener("click", () => window.print());
+$("resShareBtn").addEventListener("click", () => {
+  if (!activeResultObj) return;
+  const r = activeResultObj;
+  const msg = `🏆 *RPSC 1st Grade CBT रिजल्ट*\n👤 ${r.studentName} • ${r.title}\n📊 स्कोर: *${r.score.toFixed(2)} / ${r.maxMarks} (${r.pct.toFixed(1)}%)*\n✅ सही: ${r.right} | ❌ गलत: ${r.wrong} | 🔵 E: ${r.optE}\n🌐 आप भी टेस्ट दें: ${PORTAL_URL}`;
+  shareOrCopy("RPSC CBT परिणाम", msg, PORTAL_URL, "परिणाम कॉपी हो गया! WhatsApp ग्रुप में पेस्ट करें।");
+});
+$("resRetakeBtn").addEventListener("click", () => {
+  if (!activeResultObj) return;
+  const t = allTests.find(x => x.file === activeResultObj.file) || allTests[0];
+  startNewCBT(t, activeResultObj.studentName);
+});
+$("resHomeBtn").addEventListener("click", () => {
+  showView("portalView");
+  updateStatsAndProgress();
   renderTests();
+  checkUnfinishedAttempt();
 });
 
-$("refreshBtn").addEventListener("click", () => {
-  autoDetectUploadedTests();
-  showToast("रिपॉजिटरी से नए टेस्ट जाँचे गए!");
+// Calculator & Syllabus
+$("openCalcBtn").addEventListener("click", () => { updateCalc(); $("calcModal").classList.remove("hidden"); $("calcRight").focus(); });
+$("closeCalcBtn").addEventListener("click", closeAllModals);
+$("closeCalcX").addEventListener("click", closeAllModals);
+["calcTotalQ", "calcRight", "calcWrong", "calcOptE", "calcBlank"].forEach(id => $(id).addEventListener("input", updateCalc));
+
+$("cdSylBtn").addEventListener("click", () => { if (nextScheduledTest) openSyllabusModal(nextScheduledTest); });
+$("closeSylBtn").addEventListener("click", closeAllModals);
+$("closeSylX").addEventListener("click", closeAllModals);
+$("sylShareBtn").addEventListener("click", () => { if (activeSyllabusTest) shareTestSyllabus(activeSyllabusTest); });
+$("sylStartBtn").addEventListener("click", () => {
+  if (activeSyllabusTest) {
+    const t = activeSyllabusTest;
+    closeAllModals();
+    handleOpenTest(t);
+  }
 });
 
+// Checksummed Backup & Restore
+$("openBackupBtn").addEventListener("click", () => {
+  const dataStr = JSON.stringify(historyList);
+  const bundle = { v: 2, checksum: fnv1aChecksum(dataStr), history: historyList };
+  $("backupTextarea").value = JSON.stringify(bundle);
+  $("backupModal").classList.remove("hidden");
+  $("backupTextarea").focus();
+});
+$("closeBackupBtn").addEventListener("click", closeAllModals);
+$("closeBackupX").addEventListener("click", closeAllModals);
+$("copyBackupBtn").addEventListener("click", () => {
+  copyText($("backupTextarea").value, "सत्यापित बैकअप कोड कॉपी हो गया!");
+});
+$("restoreBackupBtn").addEventListener("click", () => {
+  try {
+    const parsed = JSON.parse($("backupTextarea").value.trim());
+    if (!parsed || parsed.v !== 2 || !Array.isArray(parsed.history) || typeof parsed.checksum !== "string") {
+      throw new Error("invalid_format");
+    }
+    const expected = fnv1aChecksum(JSON.stringify(parsed.history));
+    if (expected !== parsed.checksum) throw new Error("checksum_mismatch");
+    historyList = parsed.history;
+    saveStorage();
+    updateStatsAndProgress();
+    renderTests();
+    closeAllModals();
+    showToast("✅ Integrity सत्यापित! आपकी पूरी प्रगति रीस्टोर हो गई।");
+  } catch (e) {
+    showToast("🚫 अमान्य या छेड़छाड़ किया गया बैकअप कोड — पुराना डेटा सुरक्षित है।");
+  }
+});
+
+// Modal Backdrop & Escape
+["startExamModal", "submitConfirmModal", "calcModal", "syllabusModal", "backupModal"].forEach(id => {
+  $(id).addEventListener("click", e => { if (e.target === $(id)) closeAllModals(); });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllModals(); });
+
+// Init
+loadStorage();
+initTheme();
+updateStatsAndProgress();
+startCountdown();
 renderFilters();
 renderTests();
-autoDetectUploadedTests();
+checkUnfinishedAttempt();
+autoDetectUploadedTests(false);
+if (autoSyncInterval) clearInterval(autoSyncInterval);
+autoSyncInterval = setInterval(() => autoDetectUploadedTests(true), CACHE_TTL_MS);
 </script>
 </body>
 </html>

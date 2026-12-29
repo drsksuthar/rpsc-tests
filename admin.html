@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — RPSC 1st Grade Examination Portal</title>
+<style>
+  :root { --primary:#059669; --bg:#f1f5f9; --surface:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --danger:#dc2626; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI','Noto Sans Devanagari',sans-serif; background:var(--bg); color:var(--text); padding:18px; }
+  .wrap { max-width:960px; margin:0 auto; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+  h1 { font-size:21px; margin-bottom:6px; }
+  h2 { font-size:16px; margin-bottom:10px; }
+  .note { background:#fffbeb; border:1px solid #f59e0b; border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  label { display:block; font-size:12.5px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+  input, select, textarea { width:100%; padding:8px 10px; border:1.5px solid var(--border); border-radius:9px; font-family:inherit; font-size:13.5px; margin-bottom:10px; }
+  .btn { padding:9px 14px; border:none; border-radius:9px; font-weight:800; cursor:pointer; font-family:inherit; font-size:13px; }
+  .btn-p { background:var(--primary); color:#fff; }
+  .btn-d { background:var(--danger); color:#fff; }
+  .btn-s { background:#e2e8f0; color:var(--text); }
+  .q-item { border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px; background:#f8fafc; }
+  @media (max-width:700px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🛡️ RPSC 1st Grade — सुरक्षित Admin Panel</h1>
+    <div class="note">
+      <b>सुरक्षा नोट:</b> इस एडमिन पैनल में कोई हार्डकोडेड फ्रंटएंड पासवर्ड नहीं है। लाइव डेटाबेस सिंक के लिए Backend API URL व सर्वर-जारी JWT टोकन का उपयोग करें, या नीचे से सत्यापित टेस्ट JSON फाइल बनाकर सीधे GitHub रिपॉजिटरी में अपलोड करें।
+    </div>
+    <div class="grid">
+      <div>
+        <label for="apiBase">Backend API Base URL (वैकल्पिक — लाइव सर्वर के लिए)</label>
+        <input id="apiBase" type="url" placeholder="https://your-api.onrender.com">
+      </div>
+      <div>
+        <label for="jwtToken">Admin JWT Bearer Token (सर्वर लॉगिन से प्राप्त)</label>
+        <input id="jwtToken" type="password" placeholder="केवल सर्वर-सत्यापित टोकन">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. टेस्ट विवरण व शेड्यूल प्रबंधन</h2>
+    <div class="grid">
+      <div><label>टेस्ट स्लग / फाइल नाम</label><input id="tSlug" value="test01"></div>
+      <div><label>टेस्ट शीर्षक</label><input id="tTitle" value="संयुक्त मॉक टेस्ट #01"></div>
+      <div><label>निर्धारित तिथि व समय</label><input id="tDate" type="datetime-local" value="2026-12-29T18:00"></div>
+      <div><label>अवधि (मिनट)</label><input id="tDur" type="number" min="5" max="240" value="135"></div>
+      <div>
+        <label>स्थिति (Status)</label>
+        <select id="tStatus">
+          <option value="upcoming">⏳ आगामी (Upcoming)</option>
+          <option value="live">● लाइव (Live)</option>
+          <option value="hold">⏸ होल्ड (Hold)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. प्रश्न जोड़ें (Paper-I / Paper-II व बोनस अंक समर्थन)</h2>
+    <div class="grid">
+      <div>
+        <label>पेपर</label>
+        <select id="qPaper"><option value="Paper-I">Paper-I (GK & प्रबंधन)</option><option value="Paper-II">Paper-II (कृषि विज्ञान)</option></select>
+      </div>
+      <div><label>विषय</label><input id="qSubj" placeholder="उदा. इतिहास / सस्य विज्ञान"></div>
+    </div>
+    <label>प्रश्न</label>
+    <textarea id="qText" rows="2" placeholder="प्रश्न लिखें..."></textarea>
+    <div class="grid">
+      <div><label>विकल्प A</label><input id="optA"></div>
+      <div><label>विकल्प B</label><input id="optB"></div>
+      <div><label>विकल्प C</label><input id="optC"></div>
+      <div><label>विकल्प D</label><input id="optD"></div>
+      <div>
+        <label>सही उत्तर</label>
+        <select id="qAns"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+      </div>
+      <div>
+        <label>बोनस प्रश्न (गलत/विवादित प्रश्न पर +2)</label>
+        <select id="qBonus"><option value="false">नहीं (सामान्य)</option><option value="true">हाँ (बोनस अंक)</option></select>
+      </div>
+    </div>
+    <label>विस्तृत व्याख्या</label>
+    <textarea id="qExp" rows="2" placeholder="सही उत्तर की व्याख्या लिखें..."></textarea>
+    <button id="addQBtn" class="btn btn-p" type="button">➕ प्रश्न सूची में जोड़ें</button>
+  </div>
+
+  <div class="card">
+    <h2>3. जोड़े गए प्रश्न (<span id="qCount">0</span>) व एक्सपोर्ट / सर्वर सेव</h2>
+    <div id="qList"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <button id="downloadJsonBtn" class="btn btn-p" type="button">⬇️ सत्यापित JSON डाउनलोड करें (GitHub अपलोड हेतु)</button>
+      <button id="pushApiBtn" class="btn btn-s" type="button">☁️ Backend API पर सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [];
+const $ = id => document.getElementById(id);
+
+function renderList() {
+  $("qCount").textContent = questions.length;
+  const wrap = $("qList");
+  wrap.innerHTML = "";
+  questions.forEach((q, idx) => {
+    const div = document.createElement("div");
+    div.className = "q-item";
+    div.innerHTML = `<b>Q${idx + 1} [${q.paper} • ${q.subject}]</b> ${q.isBonus ? "⭐ बोनस" : ""}<br>`;
+    const p = document.createElement("span");
+    p.textContent = q.q;
+    div.appendChild(p);
+    const del = document.createElement("button");
+    del.className = "btn btn-d";
+    del.style.cssText = "float:right;padding:4px 8px;font-size:11.5px;";
+    del.textContent = "हटाएँ";
+    del.addEventListener("click", () => {
+      if (window.confirm(`क्या आप प्रश्न ${idx + 1} हटाना चाहते हैं?`)) {
+        questions.splice(idx, 1);
+        renderList();
+      }
+    });
+    div.prepend(del);
+    wrap.appendChild(div);
+  });
+}
+
+$("addQBtn").addEventListener("click", () => {
+  const q = $("qText").value.trim();
+  const opts = [$("optA").value.trim(), $("optB").value.trim(), $("optC").value.trim(), $("optD").value.trim()];
+  if (!q || opts.some(o => !o)) { alert("कृपया प्रश्न और चारों विकल्प भरें।"); return; }
+  questions.push({
+    id: questions.length + 1,
+    paper: $("qPaper").value,
+    subject: $("qSubj").value.trim() || "सामान्य",
+    q, opts,
+    ans: Number($("qAns").value),
+    isBonus: $("qBonus").value === "true",
+    exp: $("qExp").value.trim()
+  });
+  ["qText","optA","optB","optC","optD","qExp"].forEach(id => $(id).value = "");
+  renderList();
+});
+
+$("downloadJsonBtn").addEventListener("click", () => {
+  const payload = {
+    slug: $("tSlug").value.trim() || "test01",
+    title: $("tTitle").value.trim(),
+    scheduledAt: $("tDate").value,
+    durationMin: Number($("tDur").value) || 135,
+    status: $("tStatus").value,
+    questions
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${payload.slug}.json`;
+  a.click();
+});
+
+$("pushApiBtn").addEventListener("click", async () => {
+  const base = $("apiBase").value.trim().replace(/\/$/, "");
+  const token = $("jwtToken").value.trim();
+  if (!base || !token) { alert("लाइव सर्वर पर सेव करने के लिए Backend API URL और सर्वर-जारी JWT टोकन आवश्यक है।"); return; }
+  try {
+    const res = await fetch(`${base}/api/admin/tests`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+      body: JSON.stringify({
+        slug: $("tSlug").value.trim(),
+        title: $("tTitle").value.trim(),
+        scheduled_at: $("tDate").value,
+        duration_min: Number($("tDur").value) || 135,
+        status: $("tStatus").value
+      })
+    });
+    const data = await res.json();
+    alert(res.ok ? "✅ टेस्ट सफलतापूर्वक सर्वर पर सेव हो गया!" : `❌ त्रुटि: ${data.error || res.status}`);
+  } catch (e) {
+    alert("❌ सर्वर से कनेक्शन नहीं हो सका।");
+  }
+});
+</script>
+</body>
+</html>
