@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPSC स्कूल व्याख्याता (1st Grade) — 20-प्रश्न मॉडल डेमो टेस्ट</title>
+<style>
+  :root {
+    --primary: #047857;
+    --primary-dark: #064e3b;
+    --primary-light: #ecfdf5;
+    --accent: #d97706;
+    --accent-light: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .hidden { display: none !important; }
+  .topbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title { font-size: 16px; font-weight: 800; }
+  .brand-sub { font-size: 12px; color: #a7f3d0; }
+  .timer-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid #fbbf24;
+    color: #fef08a;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .container {
+    max-width: 960px;
+    margin: 16px auto;
+    padding: 0 12px 32px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .badge-green { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #a7f3d0; }
+  .badge-amber { background: var(--accent-light); color: #92400e; border: 1px solid #fcd34d; }
+  .badge-blue { background: var(--blue-light); color: #1e40af; border: 1px solid #bfdbfe; }
+  .hero-title { font-size: 22px; font-weight: 900; color: var(--primary-dark); margin: 8px 0 4px; }
+  .hero-sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-tile {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .stat-val { font-size: 18px; font-weight: 900; color: var(--primary-dark); }
+  .stat-lbl { font-size: 12px; color: var(--muted); }
+  .guide-box {
+    background: var(--accent-light);
+    border: 1px solid #fcd34d;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .guide-box h3 { font-size: 15px; font-weight: 800; color: #92400e; margin-bottom: 8px; }
+  .guide-list { padding-left: 18px; font-size: 13.5px; color: #334155; }
+  .guide-list li { margin-bottom: 5px; }
+  .input-row { margin: 14px 0; }
+  .input-row label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: #1e293b; }
+  .input-row input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+  .input-row input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(4,120,87,0.12); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s, background 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: #0f172a; }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-amber { background: #f59e0b; color: #052e16; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-full { width: 100%; padding: 13px 20px; font-size: 16px; }
+
+  /* Tabs & Palette */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  .tab-btn {
+    flex: none;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+  .q-text {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+    line-height: 1.58;
+  }
+  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 11px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 15px;
+    color: #1e293b;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt-item:hover { border-color: var(--primary); background: #f8fafc; }
+  .opt-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 700; }
+  .opt-item.opt5 { border-style: dashed; background: #f8fafc; color: #475569; }
+  .opt-item.opt5.selected { border-style: solid; border-color: var(--blue); background: var(--blue-light); color: #1e3a8a; }
+  .opt-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex: none;
+    background: #fff;
+    color: #334155;
+  }
+  .opt-item.selected .opt-circle { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .opt-item.opt5.selected .opt-circle { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .action-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 7px;
+    margin-top: 10px;
+  }
+  .p-btn {
+    height: 36px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: #334155;
+  }
+  .p-btn.current { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+  .p-btn.answered { background: #10b981; border-color: #059669; color: #fff; }
+  .p-btn.unattempted { background: #3b82f6; border-color: #1d4ed8; color: #fff; }
+  .p-btn.marked { background: #f59e0b; border-color: #d97706; color: #052e16; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+  .leg-dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.62);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .modal h3 { font-size: 18px; font-weight: 900; margin-bottom: 10px; color: var(--primary-dark); }
+  .warn-box {
+    background: var(--danger-light);
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 10px 0;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    z-index: 60;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+  /* Result & Review */
+  .score-banner {
+    background: linear-gradient(135deg, #064e3b, #0f766e);
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .score-big { font-size: 38px; font-weight: 900; color: #fef08a; margin: 4px 0; }
+  .sec-bar-row { margin-bottom: 10px; }
+  .sec-bar-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; }
+  .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+  .rev-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  .rev-card.ok { border-left: 5px solid #10b981; }
+  .rev-card.bad { border-left: 5px solid #ef4444; }
+  .rev-card.skip { border-left: 5px solid #3b82f6; }
+  .exp-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+  @media (max-width: 600px) {
+    .hero-title { font-size: 19px; }
+    .q-text { font-size: 15.5px; }
+    .btn { padding: 10px 14px; font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="brand-title">RPSC 1st Grade — मॉडल डेमो टेस्ट (20 प्रश्न)</div>
+      <div class="brand-sub">ऑनलाइन टेस्ट अभ्यास डेमो • 5-विकल्प RPSC OMR पैटर्न</div>
+    </div>
+    <div id="timerDisplay" class="timer-pill hidden">⏱ 20:00</div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- START SCREEN -->
+  <section id="startScreen" class="card">
+    <span class="badge badge-green">मॉडल डेमो टेस्ट • ग्रुप अभ्यास हेतु</span>
+    <h1 class="hero-title">ऑनलाइन टेस्ट कैसे दें? — 20 प्रश्नों का अभ्यास डेमो</h1>
+    <p class="hero-sub">शाम के मुख्य टेस्ट से पहले इस छोटे डेमो टेस्ट को हल करके ऑनलाइन इंटरफ़ेस, 5वें विकल्प, टाइमर और ऑटो-स्कोरकार्ड को आसानी से समझ लें।</p>
+
+    <div class="stats-grid">
+      <div class="stat-tile"><div class="stat-val">20</div><div class="stat-lbl">कुल प्रश्न (4 विषय)</div></div>
+      <div class="stat-tile"><div class="stat-val">40</div><div class="stat-lbl">पूर्णांक (+2 / प्रश्न)</div></div>
+      <div class="stat-tile"><div class="stat-val">1/3</div><div class="stat-lbl">नेगेटिव मार्किंग (-0.67)</div></div>
+      <div class="stat-tile"><div class="stat-val">20 मिनट</div><div class="stat-lbl">निर्धारित समय</div></div>
+    </div>
+
+    <div class="guide-box">
+      <h3>📌 टेस्ट देने के 4 सरल नियम (ध्यान से पढ़ें):</h3>
+      <ol class="guide-list">
+        <li><b>4 विषय × 5 प्रश्न:</b> इतिहास, हिन्दी/रीजनिंग, राजस्थान भूगोल/राजव्यवस्था, और कृषि/विज्ञान/मनोविज्ञान।</li>
+        <li><b>5वाँ विकल्प (अनुत्तरित प्रश्न):</b> यदि किसी प्रश्न का उत्तर न आता हो, तो उसे खाली न छोड़ें — <b>विकल्प (5) अनुत्तरित प्रश्न</b> चुनें। 10% से अधिक (2 से ज़्यादा) प्रश्न बिना कोई विकल्प चुने खाली छोड़ने पर RPSC नियम अनुसार चेतावनी/अयोग्यता लागू होती है।</li>
+        <li><b>प्रश्न बदलना:</b> नीचे दिए गए <b>प्रश्न पैलेट</b> या <b>अगला / पिछला</b> बटन से आप किसी भी प्रश्न पर कभी भी जा सकते हैं।</li>
+        <li><b>तुरंत परिणाम व व्याख्या:</b> अंत में <b>टेस्ट सबमिट करें</b> दबाते ही आपका स्कोर, विषय-वार ग्राफ़ और सभी 20 प्रश्नों की सटीक हिंदी व्याख्या खुल जाएगी।</li>
+      </ol>
+    </div>
+
+    <div class="input-row">
+      <label for="studentName">अपना नाम लिखें (वैकल्पिक — स्कोरकार्ड पर दिखेगा):</label>
+      <input type="text" id="studentName" placeholder="जैसे: राजेश शर्मा" maxlength="50">
+    </div>
+
+    <button id="startBtn" class="btn btn-primary btn-full" type="button">🚀 मॉडल डेमो टेस्ट शुरू करें</button>
+  </section>
+
+  <!-- EXAM SCREEN -->
+  <section id="examScreen" class="hidden">
+    <div id="subjectTabs" class="tabs"></div>
+
+    <div class="card">
+      <div class="q-header">
+        <span id="qCounter" class="badge badge-green">प्रश्न 1 / 20</span>
+        <span id="qSubjectBadge" class="badge badge-blue">इतिहास</span>
+        <span id="qMarksBadge" class="badge badge-amber">+2 / -0.67</span>
+      </div>
+
+      <div id="qText" class="q-text"></div>
+      <div id="optionsContainer" class="opt-list"></div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button id="prevBtn" class="btn btn-secondary" type="button">← पिछला</button>
+          <button id="clearBtn" class="btn btn-secondary" type="button">हटाएँ</button>
+          <button id="reviewBtn" class="btn btn-amber" type="button">★ समीक्षा हेतु</button>
+        </div>
+        <div class="action-group">
+          <button id="nextBtn" class="btn btn-primary" type="button">अगला →</button>
+          <button id="openSubmitBtn" class="btn btn-danger" type="button">टेस्ट सबमिट करें</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:14.5px;">📋 प्रश्न पैलेट (सीधे किसी भी प्रश्न पर जाएँ)</strong>
+        <span id="progressSummary" style="font-size:12.5px;color:var(--muted);font-weight:700;"></span>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+      <div class="legend">
+        <span><i class="leg-dot" style="background:#10b981;"></i>उत्तर दिया</span>
+        <span><i class="leg-dot" style="background:#3b82f6;"></i>विकल्प 5 (अनुत्तरित)</span>
+        <span><i class="leg-dot" style="background:#f59e0b;"></i>समीक्षा हेतु</span>
+        <span><i class="leg-dot" style="background:#fff;border:1px solid #94a3b8;"></i>खाली (शेष)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT SCREEN -->
+  <section id="resultScreen" class="hidden">
+    <div class="score-banner">
+      <div id="resStudentName" style="font-size:15px;font-weight:700;color:#d1fae5;"></div>
+      <div class="score-big" id="resScore">0.00 / 40</div>
+      <div id="resPercent" style="font-size:15px;font-weight:700;"></div>
+      <div id="resTimeTaken" style="font-size:12.5px;color:#a7f3d0;margin-top:4px;"></div>
+    </div>
+
+    <div id="disqualifyBanner" class="warn-box hidden"></div>
+
+    <div class="card">
+      <div class="stats-grid" style="margin-top:0;">
+        <div class="stat-tile"><div class="stat-val" style="color:#059669;" id="resCorrect">0</div><div class="stat-lbl">सही उत्तर</div></div>
+        <div class="stat-tile"><div class="stat-val" style="color:#dc2626;" id="resWrong">0</div><div class="stat-lbl">गलत उत्तर</div></div>
+        <div class="stat-tile"><div class="stat-val" style="color:#1d4ed8;" id="resOpt5">0</div><div class="stat-lbl">विकल्प (5) चुना</div></div>
+        <div class="stat-tile"><div class="stat-val" style="color:#64748b;" id="resBlank">0</div><div class="stat-lbl">बिना विकल्प खाली</div></div>
+      </div>
+
+      <h3 style="font-size:15.5px;margin:14px 0 10px;color:var(--primary-dark);">📊 विषय-वार प्रदर्शन</h3>
+      <div id="subjectBreakdown"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+        <button id="copyResultBtn" class="btn btn-primary" type="button">📋 स्कोर कॉपी करें (WhatsApp ग्रुप हेतु)</button>
+        <button id="restartBtn" class="btn btn-secondary" type="button">🔄 पुनः अभ्यास करें</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:16px;margin-bottom:12px;color:var(--primary-dark);">💡 सभी 20 प्रश्नों की उत्तर कुंजी एवं व्याख्या</h3>
+      <div id="reviewContainer"></div>
+    </div>
+  </section>
+</main>
+
+<!-- SUBMIT CONFIRM MODAL -->
+<div id="submitModal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3>क्या आप टेस्ट सबमिट करना चाहते हैं?</h3>
+    <div id="modalStats" style="font-size:14px;color:#334155;line-height:1.7;"></div>
+    <div id="modalBlankWarn" class="warn-box hidden"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+      <button id="cancelSubmitBtn" class="btn btn-secondary" type="button">वापस जाएँ</button>
+      <button id="confirmSubmitBtn" class="btn btn-primary" type="button">हाँ, सबमिट करें</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const QUESTIONS = [
+  // 1. इतिहास (1-5)
+  {
+    id: 1, subject: "इतिहास",
+    q: "कालीबंगा सभ्यता के संदर्भ में निम्नलिखित में से कौन-सा कथन सही है?",
+    opts: [
+      "यह सभ्यता बनास नदी के किनारे स्थित है",
+      "यहाँ विश्व के प्राचीनतम जुते हुए खेत के प्रमाण मिले हैं",
+      "इसकी खोज सर्वप्रथम रत्नचंद्र अग्रवाल ने की थी",
+      "यहाँ से अशोक का भाब्रू शिलालेख प्राप्त हुआ है"
+    ],
+    ans: 1,
+    exp: "कालीबंगा (हनुमानगढ़, घग्गर नदी) से विश्व के प्राचीनतम जुते हुए खेत (दोहरी फसल प्रणाली) व 7 अग्निवेदिकाओं के प्रमाण मिले हैं। इसकी खोज अमलानंद घोष (1952) ने की थी।"
+  },
+  {
+    id: 2, subject: "इतिहास",
+    q: "हल्दीघाटी का प्रसिद्ध युद्ध (18 जून 1576) महाराणा प्रताप और अकबर के किस सेनापति के मध्य लड़ा गया था?",
+    opts: ["मिर्ज़ा राजा जयसिंह", "राजा मानसिंह प्रथम", "आसफ खाँ द्वितीय", "शाहबाज़ खाँ"],
+    ans: 1,
+    exp: "हल्दीघाटी के युद्ध में मुगल सेना का नेतृत्व आमेर के कुँवर मानसिंह प्रथम ने किया था, जबकि महाराणा प्रताप के हरावल दस्ते का नेतृत्व हकीम खाँ सूरी ने किया था।"
+  },
+  {
+    id: 3, subject: "इतिहास",
+    q: "राजस्थान में 1857 के स्वतंत्रता संग्राम का विधिवत प्रारंभ 28 मई 1857 को किस सैनिक छावनी से हुआ था?",
+    opts: ["नीमच छावनी", "एरिनपुरा छावनी", "नसीराबाद छावनी", "देवली छावनी"],
+    ans: 2,
+    exp: "राजस्थान में 1857 की क्रांति की शुरुआत 28 मई 1857 को नसीराबाद (अजमेर) छावनी में 15वीं बंगाल नेटिव इन्फैंट्री के सैनिकों द्वारा की गई थी।"
+  },
+  {
+    id: 4, subject: "इतिहास",
+    q: "1828 ई. में कलकत्ता में 'ब्रह्म समाज' की स्थापना किस समाज सुधारक द्वारा की गई थी?",
+    opts: ["स्वामी दयानंद सरस्वती", "राजा राममोहन राय", "ईश्वरचंद्र विद्यासागर", "स्वामी विवेकानंद"],
+    ans: 1,
+    exp: "राजा राममोहन राय ने 20 अगस्त 1828 को ब्रह्म समाज की स्थापना की थी। उन्हें 'भारतीय पुनर्जागरण का जनक' भी कहा जाता है।"
+  },
+  {
+    id: 5, subject: "इतिहास",
+    q: "महात्मा गांधी ने सविनय अवज्ञा आंदोलन के अंतर्गत ऐतिहासिक 'दांडी यात्रा' किस तिथि को प्रारंभ की थी?",
+    opts: ["12 मार्च 1930", "6 अप्रैल 1930", "26 जनवरी 1930", "1 अगस्त 1920"],
+    ans: 0,
+    exp: "महात्मा गांधी ने 12 मार्च 1930 को साबरमती आश्रम से 78 अनुयायियों के साथ दांडी मार्च प्रारंभ किया और 6 अप्रैल 1930 को दांडी पहुँचकर नमक कानून तोड़ा।"
+  },
+
+  // 2. हिन्दी व मानसिक योग्यता (6-10)
+  {
+    id: 6, subject: "हिन्दी व रीजनिंग",
+    q: "'वागीश' शब्द का सही संधि-विच्छेद और संधि का भेद कौन-सा है?",
+    opts: [
+      "वाक् + ईश (व्यंजन संधि)",
+      "वाग + ईश (स्वर संधि)",
+      "वाक: + ईश (विसर्ग संधि)",
+      "वाग् + इश (व्यंजन संधि)"
+    ],
+    ans: 0,
+    exp: "व्यंजन संधि के नियम के अनुसार वर्ग के प्रथम वर्ण (क्) के बाद स्वर (ई) आने पर वह अपने ही वर्ग के तीसरे वर्ण (ग्) में बदल जाता है — वाक् + ईश = वागीश।"
+  },
+  {
+    id: 7, subject: "हिन्दी व रीजनिंग",
+    q: "निम्नलिखित में से किस शब्द में 'अभि' उपसर्ग का प्रयोग नहीं हुआ है?",
+    opts: ["अभ्यागत", "अभिमान", "अभिनंदन", "अभय"],
+    ans: 3,
+    exp: "'अभय' में 'अ' उपसर्ग और 'भय' मूल शब्द है। जबकि अभ्यागत (अभि + आगत), अभिमान (अभि + मान) और अभिनंदन (अभि + नंदन) में 'अभि' उपसर्ग है।"
+  },
+  {
+    id: 8, subject: "हिन्दी व रीजनिंग",
+    q: "निम्नलिखित में से वर्तनी की दृष्टि से पूर्णतः शुद्ध शब्द चुनिए:",
+    opts: ["कवियित्री", "कवयित्री", "कवयत्रि", "कविइत्री"],
+    ans: 1,
+    exp: "'कवि' का स्त्रीलिंग शुद्ध रूप 'कवयित्री' होता है। यह RPSC परीक्षाओं में बार-बार पूछा जाने वाला शब्द शुद्धि प्रश्न है।"
+  },
+  {
+    id: 9, subject: "हिन्दी व रीजनिंग",
+    q: "दी गई संख्या शृंखला में प्रश्नवाचक चिह्न (?) के स्थान पर क्या आएगा?  3, 8, 15, 24, 35, ?",
+    opts: ["46", "48", "49", "50"],
+    ans: 1,
+    exp: "यहाँ क्रमागत पदों का अंतर विषम संख्याओं (+5, +7, +9, +11) में बढ़ रहा है। अतः अगला अंतर +13 होगा: 35 + 13 = 48 (या n² - 1 पैटर्न: 7² - 1 = 48)।"
+  },
+  {
+    id: 10, subject: "हिन्दी व रीजनिंग",
+    q: "जिस प्रकार 'बैरोमीटर' का संबंध 'वायुदाब' से है, उसी प्रकार 'हाइग्रोमीटर' का संबंध किससे है?",
+    opts: ["पवन वेग", "सापेक्ष आर्द्रता", "भूकंप की तीव्रता", "विद्युत धारा"],
+    ans: 1,
+    exp: "बैरोमीटर से वायुमंडलीय दाब मापा जाता है और हाइग्रोमीटर से वायुमंडल की सापेक्ष आर्द्रता (Relative Humidity) मापी जाती है।"
+  },
+
+  // 3. भूगोल व राजव्यवस्था (11-15)
+  {
+    id: 11, subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की अरावली पर्वतमाला की सबसे ऊँची चोटी 'गुरुशिखर' किस ज़िले में स्थित है?",
+    opts: ["उदयपुर", "सिरोही", "राजसमंद", "अजमेर"],
+    ans: 1,
+    exp: "गुरुशिखर (1722 मीटर) सिरोही ज़िले के माउंट आबू क्षेत्र में स्थित है। कर्नल जेम्स टॉड ने इसे 'संतों का शिखर' कहा था।"
+  },
+  {
+    id: 12, subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की कौन-सी नदी कर्क रेखा (23°30' उत्तरी अक्षांश) को दो बार पार करती है?",
+    opts: ["चंबल", "बनास", "माही", "लूनी"],
+    ans: 2,
+    exp: "माही नदी मध्य प्रदेश के मेहद झील (अमरोरू पहाड़ी) से निकलकर बाँसवाड़ा के खांदू गाँव से राजस्थान में प्रवेश करती है और उल्टे 'U' आकार में बहते हुए कर्क रेखा को दो बार काटती है।"
+  },
+  {
+    id: 13, subject: "भूगोल व राजव्यवस्था",
+    q: "राजस्थान की अंतर्राष्ट्रीय सीमा (रेडक्लिफ रेखा) की कुल लंबाई कितनी है?",
+    opts: ["1070 किमी", "1600 किमी", "826 किमी", "869 किमी"],
+    ans: 0,
+    exp: "राजस्थान की पाकिस्तान से लगने वाली अंतर्राष्ट्रीय सीमा (रेडक्लिफ रेखा) की कुल लंबाई 1070 किमी है (जबकि 1600 किमी मध्य प्रदेश के साथ अंतर्राज्यीय सीमा है)।"
+  },
+  {
+    id: 14, subject: "भूगोल व राजव्यवस्था",
+    q: "डॉ. भीमराव अंबेडकर ने भारतीय संविधान के किस अनुच्छेद को 'संविधान की आत्मा और हृदय' कहा था?",
+    opts: ["अनुच्छेद 14", "अनुच्छेद 19", "अनुच्छेद 32", "अनुच्छेद 356"],
+    ans: 2,
+    exp: "अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार) नागरिकों को मूल अधिकारों के उल्लंघन पर सीधे सर्वोच्च न्यायालय जाने व 5 प्रकार की रिटें जारी करवाने का अधिकार देता है।"
+  },
+  {
+    id: 15, subject: "भूगोल व राजव्यवस्था",
+    q: "73वें संविधान संशोधन अधिनियम (1992) द्वारा भारतीय संविधान में कौन-सी अनुसूची जोड़ी गई थी?",
+    opts: ["नवीं अनुसूची", "दसवीं अनुसूची", "ग्यारहवीं अनुसूची", "बारहवीं अनुसूची"],
+    ans: 2,
+    exp: "73वें संशोधन (24 अप्रैल 1993 से लागू) द्वारा भाग-IX और 11वीं अनुसूची जोड़ी गई, जिसमें पंचायती राज संस्थाओं के लिए 29 कार्य विषय शामिल हैं।"
+  },
+
+  // 4. कृषि, विज्ञान व मनोविज्ञान (16-20)
+  {
+    id: 16, subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "राष्ट्रीय बीजीय मसाला अनुसंधान केंद्र (NRCSS) राजस्थान के किस स्थान पर स्थित है?",
+    opts: ["सेवर (भरतपुर)", "तबीजी (अजमेर)", "बीछवाल (बीकानेर)", "अविकानगर (टोंक)"],
+    ans: 1,
+    exp: "NRCSS (National Research Centre on Seed Spices) की स्थापना 22 अप्रैल 2000 को तबीजी, अजमेर में की गई थी।"
+  },
+  {
+    id: 17, subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "गेहूँ की फसल में सिंचाई के लिए सर्वाधिक संवेदनशील क्रांतिक अवस्था (Critical Stage) कौन-सी है?",
+    opts: ["पुष्पन अवस्था", "शीर्ष जड़ बनना (CRI अवस्था)", "कल्ले फूटने की अवस्था", "पकने की अवस्था"],
+    ans: 1,
+    exp: "गेहूँ में बुवाई के 21 दिन बाद आने वाली शीर्ष जड़ निर्माण अवस्था (Crown Root Initiation - CRI) सिंचाई के लिए सर्वाधिक क्रांतिक होती है।"
+  },
+  {
+    id: 18, subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "सामान्यतः कृषि में प्रयुक्त होने वाले यूरिया उर्वरक में नाइट्रोजन (N) की प्रतिशत मात्रा कितनी होती है?",
+    opts: ["18%", "25%", "46%", "60%"],
+    ans: 2,
+    exp: "यूरिया एक कार्बनिक नाइट्रोजनधारी उर्वरक है जिसमें 46% नाइट्रोजन एमाइड (NH2) रूप में पाई जाती है।"
+  },
+  {
+    id: 19, subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "जीन पियाजे के संज्ञानात्मक विकास सिद्धांत में 'अमूर्त चिंतन और परिकल्पनात्मक तर्क' किस अवस्था की प्रमुख विशेषता है?",
+    opts: [
+      "संवेदी-गामक अवस्था (0–2 वर्ष)",
+      "पूर्व-संक्रियात्मक अवस्था (2–7 वर्ष)",
+      "मूर्त संक्रियात्मक अवस्था (7–11 वर्ष)",
+      "औपचारिक संक्रियात्मक अवस्था (11 वर्ष से ऊपर)"
+    ],
+    ans: 3,
+    exp: "औपचारिक संक्रियात्मक अवस्था (Formal Operational Stage) में किशोर अमूर्त (Abstract) विचारों को समझने और वैज्ञानिक/परिकल्पनात्मक तर्क करने में सक्षम हो जाता है।"
+  },
+  {
+    id: 20, subject: "कृषि, विज्ञान व मनोविज्ञान",
+    q: "राष्ट्रीय शिक्षा नीति (NEP) 2020 के अंतर्गत स्कूली शिक्षा की नई पाठ्यक्रम व शैक्षणिक संरचना क्या निर्धारित की गई है?",
+    opts: ["10 + 2 + 3", "5 + 3 + 3 + 4", "6 + 3 + 3 + 2", "4 + 4 + 4 + 3"],
+    ans: 1,
+    exp: "NEP-2020 ने पुरानी 10+2 संरचना के स्थान पर 5+3+3+4 (फाउंडेशनल 5 वर्ष, प्रिपरेटरी 3 वर्ष, मिडिल 3 वर्ष और सेकेंडरी 4 वर्ष) संरचना लागू की है।"
+  }
+];
+
+const SUBJECTS = ["सभी", ...Array.from(new Set(QUESTIONS.map(q => q.subject)))];
+const TOTAL_TIME_SEC = 20 * 60;
+
+let state = {
+  studentName: "",
+  currentIdx: 0,
+  activeSubject: "सभी",
+  answers: {},      // qId -> 0..3 or 4 (for 5th option)
+  marked: {},       // qId -> true
+  timeLeft: TOTAL_TIME_SEC,
+  timerId: null,
+  startedAt: null,
+  submitted: false
+};
+
+function $(id) { return document.getElementById(id); }
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2500);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  if (state.timerId) clearInterval(state.timerId);
+  $("timerDisplay").classList.remove("hidden");
+  $("timerDisplay").textContent = "⏱ " + formatTime(state.timeLeft);
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    $("timerDisplay").textContent = "⏱ " + formatTime(Math.max(0, state.timeLeft));
+    if (state.timeLeft <= 120) {
+      $("timerDisplay").style.background = "#dc2626";
+      $("timerDisplay").style.borderColor = "#fecaca";
+    }
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitExam();
+    }
+  }, 1000);
+}
+
+function renderTabs() {
+  const wrap = $("subjectTabs");
+  wrap.innerHTML = "";
+  SUBJECTS.forEach(sub => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tab-btn" + (state.activeSubject === sub ? " active" : "");
+    btn.textContent = sub;
+    btn.addEventListener("click", () => {
+      state.activeSubject = sub;
+      if (sub !== "सभी") {
+        const firstIdx = QUESTIONS.findIndex(q => q.subject === sub);
+        if (firstIdx !== -1) state.currentIdx = firstIdx;
+      }
+      renderExam();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[state.currentIdx];
+  $("qCounter").textContent = `प्रश्न ${state.currentIdx + 1} / ${QUESTIONS.length}`;
+  $("qSubjectBadge").textContent = q.subject;
+  $("qText").textContent = `प्र.${q.id}. ${q.q}`;
+
+  const optsWrap = $("optionsContainer");
+  optsWrap.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  const chosen = state.answers[q.id];
+
+  q.opts.forEach((optText, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt-item" + (chosen === idx ? " selected" : "");
+    btn.innerHTML = `<span class="opt-circle">${letters[idx]}</span><span>${optText}</span>`;
+    btn.addEventListener("click", () => {
+      state.answers[q.id] = idx;
+      renderExam();
+    });
+    optsWrap.appendChild(btn);
+  });
+
+  // 5th RPSC Option
+  const opt5 = document.createElement("button");
+  opt5.type = "button";
+  opt5.className = "opt-item opt5" + (chosen === 4 ? " selected" : "");
+  opt5.innerHTML = `<span class="opt-circle">E</span><span>अनुत्तरित प्रश्न (Question Not Attempted — नेगेटिव मार्किंग से बचने हेतु)</span>`;
+  opt5.addEventListener("click", () => {
+    state.answers[q.id] = 4;
+    renderExam();
+  });
+  optsWrap.appendChild(opt5);
+
+  $("prevBtn").disabled = state.currentIdx === 0;
+  $("prevBtn").style.opacity = state.currentIdx === 0 ? "0.5" : "1";
+  $("nextBtn").textContent = state.currentIdx === QUESTIONS.length - 1 ? "अंतिम प्रश्न" : "अगला →";
+  $("reviewBtn").textContent = state.marked[q.id] ? "★ समीक्षा हटाएँ" : "★ समीक्षा हेतु";
+}
+
+function renderPalette() {
+  const grid = $("paletteGrid");
+  grid.innerHTML = "";
+  let ansCnt = 0, opt5Cnt = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    const val = state.answers[q.id];
+    if (val >= 0 && val <= 3) ansCnt++;
+    else if (val === 4) opt5Cnt++;
+
+    if (state.activeSubject !== "सभी" && q.subject !== state.activeSubject) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    let cls = "p-btn";
+    if (idx === state.currentIdx) cls += " current";
+    if (state.marked[q.id]) cls += " marked";
+    else if (val >= 0 && val <= 3) cls += " answered";
+    else if (val === 4) cls += " unattempted";
+    btn.className = cls;
+    btn.textContent = q.id;
+    btn.addEventListener("click", () => {
+      state.currentIdx = idx;
+      renderExam();
+    });
+    grid.appendChild(btn);
+  });
+
+  const blankCnt = QUESTIONS.length - ansCnt - opt5Cnt;
+  $("progressSummary").textContent = `उत्तर: ${ansCnt} | विकल्प-5: ${opt5Cnt} | खाली: ${blankCnt}`;
+}
+
+function renderExam() {
+  renderTabs();
+  renderQuestion();
+  renderPalette();
+}
+
+function openSubmitModal() {
+  let ansCnt = 0, opt5Cnt = 0;
+  QUESTIONS.forEach(q => {
+    const v = state.answers[q.id];
+    if (v >= 0 && v <= 3) ansCnt++;
+    else if (v === 4) opt5Cnt++;
+  });
+  const blankCnt = QUESTIONS.length - ansCnt - opt5Cnt;
+  $("modalStats").innerHTML = `
+    • उत्तर दिए गए प्रश्न: <b>${ansCnt}</b><br>
+    • विकल्प (5) अनुत्तरित चुने गए: <b>${opt5Cnt}</b><br>
+    • बिना कोई विकल्प चुने खाली प्रश्न: <b>${blankCnt}</b>
+  `;
+  const warn = $("modalBlankWarn");
+  if (blankCnt > 2) {
+    warn.textContent = `⚠️ RPSC नियम चेतावनी: आपने ${blankCnt} प्रश्न (10% से अधिक) बिना विकल्प-5 चुने खाली छोड़े हैं! मुख्य परीक्षा में इससे अयोग्यता होती है।`;
+    warn.classList.remove("hidden");
+  } else if (blankCnt > 0) {
+    warn.textContent = `नोट: ${blankCnt} खाली प्रश्नों पर 1/3 (-0.67) अंक कटेंगे। चाहें तो वापस जाकर विकल्प (5) चुनें।`;
+    warn.classList.remove("hidden");
+  } else {
+    warn.classList.add("hidden");
+  }
+  $("submitModal").classList.remove("hidden");
+}
+
+function submitExam() {
+  if (state.submitted) return;
+  state.submitted = true;
+  if (state.timerId) clearInterval(state.timerId);
+  $("submitModal").classList.add("hidden");
+  $("examScreen").classList.add("hidden");
+  $("timerDisplay").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+
+  let correct = 0, wrong = 0, opt5 = 0, blank = 0;
+  const subStats = {};
+  QUESTIONS.forEach(q => {
+    if (!subStats[q.subject]) subStats[q.subject] = { total: 0, correct: 0, wrong: 0 };
+    subStats[q.subject].total++;
+    const v = state.answers[q.id];
+    if (v === undefined) {
+      blank++;
+    } else if (v === 4) {
+      opt5++;
+    } else if (v === q.ans) {
+      correct++;
+      subStats[q.subject].correct++;
+    } else {
+      wrong++;
+      subStats[q.subject].wrong++;
+    }
+  });
+
+  // RPSC scoring: +2 correct, -2/3 wrong, -2/3 blank without option 5
+  const penaltyCount = wrong + blank;
+  const rawScore = (correct * 2) - (penaltyCount * (2 / 3));
+  const finalScore = Math.max(0, rawScore);
+  const pct = ((finalScore / (QUESTIONS.length * 2)) * 100).toFixed(1);
+  const usedSec = TOTAL_TIME_SEC - Math.max(0, state.timeLeft);
+
+  $("resStudentName").textContent = state.studentName ? `अभ्यर्थी: ${state.studentName}` : "मॉडल डेमो टेस्ट परिणाम";
+  $("resScore").textContent = `${finalScore.toFixed(2)} / ${QUESTIONS.length * 2}`;
+  $("resPercent").textContent = `प्रतिशत: ${pct}%  •  सटीकता: ${correct + wrong > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0"}%`;
+  $("resTimeTaken").textContent = `लिया गया समय: ${formatTime(usedSec)}`;
+  $("resCorrect").textContent = correct;
+  $("resWrong").textContent = wrong;
+  $("resOpt5").textContent = opt5;
+  $("resBlank").textContent = blank;
+
+  const dq = $("disqualifyBanner");
+  if (blank > 2) {
+    dq.textContent = `⚠️ RPSC 5-विकल्प नियम चेतावनी: आपने ${blank} प्रश्न (10% से अधिक) बिना विकल्प (5) चुने खाली छोड़ दिए। असली RPSC परीक्षा में इससे अभ्यर्थी अयोग्य घोषित हो जाता है — अभ्यास के दौरान हमेशा न आने वाले प्रश्न पर विकल्प (E) चुनने की आदत डालें।`;
+    dq.classList.remove("hidden");
+  } else {
+    dq.classList.add("hidden");
+  }
+
+  // Subject breakdown
+  const sb = $("subjectBreakdown");
+  sb.innerHTML = "";
+  Object.keys(subStats).forEach(sub => {
+    const st = subStats[sub];
+    const p = Math.round((st.correct / st.total) * 100);
+    sb.innerHTML += `
+      <div class="sec-bar-row">
+        <div class="sec-bar-top"><span>${sub}</span><span>${st.correct} / ${st.total} सही (${p}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${p}%;"></div></div>
+      </div>`;
+  });
+
+  // Review list
+  const rc = $("reviewContainer");
+  rc.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  QUESTIONS.forEach(q => {
+    const v = state.answers[q.id];
+    let cls = "rev-card skip", statusTxt = "अनुत्तरित / खाली";
+    if (v === q.ans) { cls = "rev-card ok"; statusTxt = "✅ सही (+2)"; }
+    else if (v >= 0 && v <= 3) { cls = "rev-card bad"; statusTxt = `❌ गलत (-0.67) — आपका उत्तर: (${letters[v]})`; }
+    else if (v === 4) { cls = "rev-card skip"; statusTxt = "🔵 विकल्प (E) अनुत्तरित (0)"; }
+    else { cls = "rev-card bad"; statusTxt = "⚠️ बिना विकल्प खाली (-0.67)"; }
+
+    rc.innerHTML += `
+      <div class="${cls}">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <span class="badge badge-blue">प्र.${q.id} • ${q.subject}</span>
+          <strong style="font-size:13px;">${statusTxt}</strong>
+        </div>
+        <div style="font-weight:700;font-size:14.5px;margin-bottom:6px;">${q.q}</div>
+        <div style="font-size:13.5px;color:#065f46;font-weight:800;">सही उत्तर: (${letters[q.ans]}) ${q.opts[q.ans]}</div>
+        <div class="exp-box"><b>व्याख्या:</b> ${q.exp}</div>
+      </div>`;
+  });
+
+  // Copy handler data
+  $("copyResultBtn").onclick = () => {
+    const nameLine = state.studentName ? `👤 नाम: ${state.studentName}\n` : "";
+    const txt = `📝 RPSC 1st Grade मॉडल डेमो टेस्ट (20 प्रश्न)\n${nameLine}🏆 स्कोर: ${finalScore.toFixed(2)} / 40 (${pct}%)\n✅ सही: ${correct} | ❌ गलत: ${wrong} | 🔵 विकल्प-5: ${opt5} | ⬜ खाली: ${blank}\n⏱ समय: ${formatTime(usedSec)}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("स्कोर कॉपी हो गया! अब ग्रुप में पेस्ट करें।")).catch(() => fallbackCopy(txt));
+    } else {
+      fallbackCopy(txt);
+    }
+  };
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast("स्कोर कॉपी हो गया! अब ग्रुप में पेस्ट करें।"); }
+  catch (e) { showToast("कॉपी नहीं हो सका।"); }
+  document.body.removeChild(ta);
+}
+
+// Event Listeners
+$("startBtn").addEventListener("click", () => {
+  state.studentName = $("studentName").value.trim();
+  state.currentIdx = 0;
+  state.activeSubject = "सभी";
+  state.answers = {};
+  state.marked = {};
+  state.timeLeft = TOTAL_TIME_SEC;
+  state.submitted = false;
+  $("startScreen").classList.add("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("examScreen").classList.remove("hidden");
+  startTimer();
+  renderExam();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("prevBtn").addEventListener("click", () => {
+  if (state.currentIdx > 0) { state.currentIdx--; renderExam(); }
+});
+$("nextBtn").addEventListener("click", () => {
+  if (state.currentIdx < QUESTIONS.length - 1) { state.currentIdx++; renderExam(); }
+  else { openSubmitModal(); }
+});
+$("clearBtn").addEventListener("click", () => {
+  const q = QUESTIONS[state.currentIdx];
+  delete state.answers[q.id];
+  renderExam();
+});
+$("reviewBtn").addEventListener("click", () => {
+  const q = QUESTIONS[state.currentIdx];
+  if (state.marked[q.id]) delete state.marked[q.id];
+  else state.marked[q.id] = true;
+  renderExam();
+});
+$("openSubmitBtn").addEventListener("click", openSubmitModal);
+$("cancelSubmitBtn").addEventListener("click", () => $("submitModal").classList.add("hidden"));
+$("confirmSubmitBtn").addEventListener("click", submitExam);
+$("restartBtn").addEventListener("click", () => {
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+</body>
+</html>

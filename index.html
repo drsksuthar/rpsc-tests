@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन टेस्ट पोर्टल</title>
+<style>
+  :root {
+    --primary: #047857;
+    --primary-dark: #064e3b;
+    --primary-light: #ecfdf5;
+    --accent: #f59e0b;
+    --accent-light: #fffbeb;
+    --blue: #1d4ed8;
+    --blue-light: #eff6ff;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(135deg, #052e16 0%, #065f46 60%, #0f766e 100%);
+    color: #ffffff;
+    padding: 24px 16px 28px;
+    border-bottom: 3px solid var(--accent);
+  }
+  .hero-inner { max-width: 920px; margin: 0 auto; }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .channel-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ch-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(251,191,36,0.6);
+    color: #fef08a;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .live-badge {
+    background: #10b981;
+    color: #052e16;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .hero h1 { font-size: 24px; font-weight: 900; line-height: 1.25; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: #d1fae5; max-width: 680px; }
+
+  .stats-strip {
+    max-width: 920px;
+    margin: -16px auto 16px;
+    padding: 0 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+  }
+  .stat-val { font-size: 19px; font-weight: 900; color: var(--primary-dark); }
+  .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 0 12px 36px; }
+
+  .guide-toggle {
+    width: 100%;
+    background: var(--accent-light);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #92400e;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .guide-content {
+    background: #ffffff;
+    border: 1.5px solid #fde68a;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: -6px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .guide-content ol { padding-left: 18px; }
+  .guide-content li { margin-bottom: 5px; }
+  .hidden { display: none !important; }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .filter-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+  .f-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .f-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+  .search-input {
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    font-size: 13.5px;
+    font-family: inherit;
+    min-width: 210px;
+    flex: 1;
+    max-width: 300px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .t-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  .t-card.live { border-top: 4px solid #10b981; }
+  .t-card.upcoming { border-top: 4px solid #94a3b8; opacity: 0.92; }
+  .t-card:hover { transform: translateY(-2px); }
+  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tag-live { background: #d1fae5; color: #065f46; }
+  .tag-up { background: #e2e8f0; color: #475569; }
+  .tag-cat { background: var(--blue-light); color: #1e40af; }
+  .t-title { font-size: 16.5px; font-weight: 900; color: #0f172a; margin: 6px 0 4px; }
+  .t-topics { font-size: 13px; color: #334155; line-height: 1.48; }
+  .t-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .t-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .t-btn-live { background: var(--primary); color: #ffffff; }
+  .t-btn-live:hover { background: var(--primary-dark); }
+  .t-btn-up { background: #e2e8f0; color: #475569; }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    font-weight: 700;
+  }
+  footer {
+    text-align: center;
+    padding: 18px 12px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid #e2e8f0;
+    margin-top: 24px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 60;
+    max-width: 92vw;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 20px; }
+    .search-input { max-width: 100%; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="channel-pills">
+        <span class="ch-pill">📚 @akshiclasses (Paper-I)</span>
+        <span class="ch-pill">🌿 @Agroroom (कृषि Paper-II)</span>
+      </div>
+      <span class="live-badge">● RPSC 2026 पैटर्न</span>
+    </div>
+    <h1>RPSC स्कूल व्याख्याता (1st Grade) — ऑनलाइन टेस्ट पोर्टल</h1>
+    <p>पेपर-I (GK एवं GS) और कृषि पेपर-II के टॉपिक-वार व संयुक्त मॉक टेस्ट — 5-विकल्प RPSC OMR पैटर्न, 1/3 नेगेटिव मार्किंग एवं विस्तृत हिंदी व्याख्या सहित।</p>
+  </div>
+</header>
+
+<section class="stats-strip">
+  <div class="stat-card"><div class="stat-val" id="statLive">1</div><div class="stat-lbl">लाइव टेस्ट उपलब्ध</div></div>
+  <div class="stat-card"><div class="stat-val" id="statTotal">4</div><div class="stat-lbl">सूचीबद्ध टेस्ट</div></div>
+  <div class="stat-card"><div class="stat-val">5-विकल्प</div><div class="stat-lbl">RPSC OMR पैटर्न</div></div>
+  <div class="stat-card"><div class="stat-val">1/3 (-0.67)</div><div class="stat-lbl">नेगेटिव मार्किंग</div></div>
+</section>
+
+<main class="container">
+  <button id="guideToggleBtn" class="guide-toggle" type="button">
+    <span>📌 ऑनलाइन टेस्ट कैसे दें? (नए छात्रों के लिए 4 सरल नियम)</span>
+    <span id="guideArrow">▼</span>
+  </button>
+  <div id="guideBox" class="guide-content hidden">
+    <ol>
+      <li>नीचे दिए गए किसी भी <b>लाइव टेस्ट</b> पर <b>टेस्ट शुरू करें →</b> बटन दबाएँ।</li>
+      <li>अपना नाम लिखें (वैकल्पिक) और <b>टेस्ट शुरू करें</b> पर क्लिक करें — टाइमर अपने-आप चल पड़ेगा।</li>
+      <li>यदि कोई प्रश्न न आए तो उसे खाली न छोड़ें — <b>विकल्प (E) अनुत्तरित प्रश्न</b> चुनें (10% से अधिक खाली छोड़ने पर RPSC नियम अनुसार चेतावनी आती है)।</li>
+      <li><b>टेस्ट सबमिट करें</b> दबाते ही तुरंत स्कोरकार्ड, सही-गलत विश्लेषण और व्याख्या खुल जाएगी; <b>स्कोर कॉपी करें</b> बटन से अपना परिणाम WhatsApp ग्रुप में शेयर करें।</li>
+    </ol>
+  </div>
+
+  <div class="controls-bar">
+    <div id="filterPills" class="filter-pills"></div>
+    <input id="searchInput" class="search-input" type="search" placeholder="🔍 टेस्ट या टॉपिक खोजें...">
+  </div>
+
+  <div id="testGrid" class="test-grid"></div>
+  <div id="emptyState" class="empty-state hidden">इस खोज या श्रेणी में कोई टेस्ट नहीं मिला।</div>
+</main>
+
+<footer>
+  RPSC 1st Grade ऑनलाइन अभ्यास पोर्टल • हर दूसरे दिन शाम 6:00 बजे नया टेस्ट लाइव होता है
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+// नया टेस्ट जोड़ने के लिए बस नीचे TESTS सूची में status को "live" करें या नया टेस्ट जोड़ें:
+const TESTS = [
+  {
+    id: "demo",
+    title: "मॉडल डेमो टेस्ट (20 प्रश्न)",
+    category: "डेमो टेस्ट",
+    date: "29 दिसंबर 2026",
+    questions: 20,
+    marks: 40,
+    time: "20 मिनट",
+    topics: "इतिहास, हिन्दी-रीजनिंग, राजस्थान भूगोल-राजव्यवस्था एवं कृषि/विज्ञान/मनोविज्ञान (5-5 प्रश्न प्रत्येक)",
+    file: "demo.html",
+    status: "live"
+  },
+  {
+    id: "test01",
+    title: "संयुक्त मॉक टेस्ट #01",
+    category: "संयुक्त टेस्ट",
+    date: "29 दिसंबर 2026 (शाम 6:00)",
+    questions: 135,
+    marks: 270,
+    time: "2 घंटे 15 मिनट",
+    topics: "राजस्थान प्राचीन सभ्यताएँ • संधि-विच्छेद • राजस्थान कृषि व 10 ACZ • मृदा निर्माण, परिच्छेदिका व राजस्थान मृदाएँ",
+    file: "test01.html",
+    status: "upcoming"
+  },
+  {
+    id: "test02",
+    title: "संयुक्त मॉक टेस्ट #02",
+    category: "संयुक्त टेस्ट",
+    date: "31 दिसंबर 2026 (शाम 6:00)",
+    questions: 135,
+    marks: 270,
+    time: "2 घंटे 15 मिनट",
+    topics: "8वीं–18वीं सदी के शासक • उपसर्ग एवं प्रत्यय • भूपरिष्करण व फसल चक्र • मृदा रसायन (कोलाइड्स, CEC, pH)",
+    file: "test02.html",
+    status: "upcoming"
+  },
+  {
+    id: "test03",
+    title: "संयुक्त मॉक टेस्ट #03",
+    category: "संयुक्त टेस्ट",
+    date: "2 जनवरी 2027 (शाम 6:00)",
+    questions: 135,
+    marks: 270,
+    time: "2 घंटे 15 मिनट",
+    topics: "1857 का स्वतंत्रता संग्राम • विलोम व समश्रुत शब्द • सिंचाई विधियाँ व जल निकास • 17 आवश्यक पादप पोषक तत्व",
+    file: "test03.html",
+    status: "upcoming"
+  }
+];
+
+const CATEGORIES = ["सभी", "डेमो टेस्ट", "संयुक्त टेस्ट"];
+let activeCategory = "सभी";
+let searchQuery = "";
+
+function $(id) { return document.getElementById(id); }
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("hidden");
+  setTimeout(() => t.classList.add("hidden"), 2800);
+}
+
+function updateStats() {
+  $("statLive").textContent = TESTS.filter(t => t.status === "live").length;
+  $("statTotal").textContent = TESTS.length;
+}
+
+function renderFilters() {
+  const wrap = $("filterPills");
+  wrap.innerHTML = "";
+  CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "f-btn" + (activeCategory === cat ? " active" : "");
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      renderFilters();
+      renderTests();
+    });
+    wrap.appendChild(btn);
+  });
+}
+
+function openTestFile(test) {
+  if (test.status !== "live") {
+    showToast(`${test.title} — ${test.date} को लाइव होगा!`);
+    return;
+  }
+  const host = window.location.hostname || "";
+  const proto = window.location.protocol || "";
+  if (host.includes("github.io") || host.includes("netlify.app") || host.includes("pages.dev") || proto === "file:") {
+    window.location.href = test.file;
+  } else {
+    showToast(`GitHub Pages पर अपलोड करने के बाद यह बटन सीधे "${test.file}" खोलेगा।`);
+  }
+}
+
+function renderTests() {
+  const grid = $("testGrid");
+  grid.innerHTML = "";
+  const q = searchQuery.trim().toLowerCase();
+
+  const list = TESTS.filter(t => {
+    const matchCat = activeCategory === "सभी" || t.category === activeCategory;
+    const matchQ = !q || t.title.toLowerCase().includes(q) || t.topics.toLowerCase().includes(q) || t.date.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (list.length === 0) {
+    $("emptyState").classList.remove("hidden");
+    return;
+  }
+  $("emptyState").classList.add("hidden");
+
+  list.forEach(t => {
+    const isLive = t.status === "live";
+    const card = document.createElement("article");
+    card.className = "t-card " + (isLive ? "live" : "upcoming");
+    card.innerHTML = `
+      <div>
+        <div class="t-top">
+          <span class="tag tag-cat">${t.category}</span>
+          <span class="tag ${isLive ? "tag-live" : "tag-up"}">${isLive ? "● लाइव है" : "⏳ आगामी"}</span>
+        </div>
+        <h2 class="t-title">${t.title}</h2>
+        <p class="t-topics">${t.topics}</p>
+      </div>
+      <div>
+        <div class="t-meta">
+          <span>📅 ${t.date}</span>
+          <span>📝 ${t.questions} प्रश्न (${t.marks} अंक)</span>
+          <span>⏱ ${t.time}</span>
+        </div>
+        <button type="button" class="t-btn ${isLive ? "t-btn-live" : "t-btn-up"}" style="margin-top:10px;">
+          ${isLive ? "🚀 टेस्ट शुरू करें →" : "⏰ निर्धारित समय पर लाइव होगा"}
+        </button>
+      </div>
+    `;
+    card.querySelector(".t-btn").addEventListener("click", () => openTestFile(t));
+    grid.appendChild(card);
+  });
+}
+
+$("guideToggleBtn").addEventListener("click", () => {
+  const box = $("guideBox");
+  const isHidden = box.classList.toggle("hidden");
+  $("guideArrow").textContent = isHidden ? "▼" : "▲";
+});
+
+$("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderTests();
+});
+
+updateStats();
+renderFilters();
+renderTests();
+</script>
+</body>
+</html>
